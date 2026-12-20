@@ -12,14 +12,14 @@ GROUPS = [
         ("Who is it for?", "Adult women who've been told their labs are \"normal\" but still don't feel well, or who simply want to understand their results better."),
         ("When will it be available?", "It's coming soon to iOS and Android. We're finishing medical and technical reviews first, so it's right before launch."),
     ]),
-    ("Using it", [
+    ("Using It", [
         ("Which lab tests does it cover?", "It starts with TSH, ferritin, vitamin B12 and HDL cholesterol, with more markers added as the research meets our standards."),
         ("Why only a few markers right now?", "We only include a marker when the research behind it is strong enough. We'd rather start small than guess."),
         ("Can I use results from any lab?", "Yes. You type in the results you already have, from any lab."),
         ("Do I need to order a special test?", "No. OptimizeHer works with the labs your doctor already ordered."),
         ("How much will it cost?", "One flat price, with full access to everything. No tiers or subscriptions."),
     ]),
-    ("The research", [
+    ("The Research", [
         ("Where do the \"optimal\" ranges come from?", 'From published research and international guidelines, with every source listed. See <a href="standards.html">Our Standards</a> and our <a href="research.html">research log</a>.'),
         ("Do the ranges account for differences between women?", "Some markers, like vitamin D and HbA1c, can differ by ancestry. We track that research separately and are working on how to show it."),
         ("What should I do if my results fall outside a range?", "Bring them to your healthcare provider. OptimizeHer is meant to start that conversation, not replace it."),
