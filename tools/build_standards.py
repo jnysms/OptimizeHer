@@ -19,9 +19,9 @@ BODY = '''        <h1>Our Standards, <em>for every range.</em></h1>
         <h2>How the research works</h2>
         <div class="panel"><p>Every month we <strong>search</strong> trusted medical databases, <strong>verify</strong> we can read the full study, and <strong>log</strong> what we find.</p></div>
 
-        <h2>The 5-year standard</h2>
+        <h2>The 5-year recency standard</h2>
         <div class="panel">
-            <p>We log studies from the last 5 years. Older studies stay only when newer research confirms them, because medical evidence goes out of date.</p>
+            <p>We log studies from the last 5 years. Older studies stay only when newer research confirms them. Medical evidence goes out of date: one study of 100 research reviews found that half needed updating within about 5.5 years.</p>
             <p class="small">Sources: <a href="https://pubmed.ncbi.nlm.nih.gov/17638714/" target="_blank" rel="noopener">Shojania et al., 2007</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2903478" target="_blank" rel="noopener">Cochrane</a></p>
         </div>
 
