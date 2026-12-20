@@ -1533,6 +1533,27 @@
             border-bottom: 1.5px solid #1A1A1A;
         }
 
+
+        /* ── NAV LINKS ── */
+        .nav-home { text-decoration: none; }
+        .nav-links { display: flex; gap: 1.75rem; align-items: center; }
+        .nav-links a {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--ink);
+            text-decoration: none;
+            padding: 0.4rem 0;
+            border-bottom: 1.5px solid transparent;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+        .nav-links a:hover,
+        .nav-links a[aria-current="page"] { border-bottom-color: #7C6FD4; color: #553BB0; }
+        @media (max-width: 600px) {
+            nav { padding: 1rem 1.25rem; }
+            .nav-links a { font-size: 0.88rem; }
+        }
+
     </style>
 </head>
 
@@ -1549,6 +1570,7 @@
 
     <!-- NAV -->
     <nav>
+        <a href="index.html" class="nav-home" aria-label="OptimizeHer home">
         <div class="nav-logo"
             style="display:flex;align-items:center;font-family:'Fraunces',serif;font-size:1.4rem;font-weight:400;letter-spacing:-0.03em;line-height:1;">
             <span style="position:relative;display:inline-block;line-height:1;">
@@ -1560,6 +1582,10 @@
                 </svg>
             </span>
             <span class="lg-m" style="color:#28C490;">ptimize</span><span class="lg-h" style="color:#7C6FD4;">Her</span>
+        </div>
+        </a>
+        <div class="nav-links">
+            <a href="standards.html">Our Standards</a>
         </div>
     </nav>
 
