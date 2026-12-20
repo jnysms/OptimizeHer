@@ -117,6 +117,9 @@ SOFT_CSS = """
                         linear-gradient(150deg, #FFFFFF, rgba(195,181,247,.75), rgba(143,221,196,.75)) border-box;
             border: 1px solid transparent; box-shadow: inset 0 1px 0 #fff, 0 8px 20px -10px rgba(110,82,181,.28); }
         .panel p:last-child { margin-bottom: 0; }
+        .panel-intro { text-align: center; padding: 0.5rem 0 1rem; border-bottom: 1px solid rgba(124,111,212,.18); margin-bottom: 0.5rem; }
+        .panel-intro p { margin-left: auto; margin-right: auto; }
+        .panel-intro .lead { margin-bottom: 0.4rem; }
         .pill { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem 1rem; border-radius: 100px; font-size: .78rem; font-weight: 500;
             letter-spacing: .06em; text-transform: uppercase; color: #4E3AA8; margin-bottom: 1rem;
             background: linear-gradient(145deg, #FFFFFF 0%, #F1ECFF 35%, #E2F8EF 70%, #FFFFFF 100%) padding-box,

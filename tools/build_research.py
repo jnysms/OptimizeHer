@@ -48,10 +48,13 @@ def main():
 
     body = f'''        <span class="pill">Research in progress</span>
         <h1>Research Log, <em>Open to Everyone.</em></h1>
-        <p class="lead">What our monthly research has found so far, following <a href="standards.html">our standards</a>.</p>
-        <p class="small">Not yet medically reviewed · Not medical advice · {len(rows)} findings · Updated {esc(data["updated"])}</p>
 
-        <div class="panel scroll">
+        <div class="panel">
+            <div class="panel-intro">
+                <p class="lead">What our monthly research has found so far, following <a href="standards.html">our standards</a>.</p>
+                <p class="small">Not yet medically reviewed · Not medical advice · {len(rows)} findings · Updated {esc(data["updated"])}</p>
+            </div>
+            <div class="scroll">
             <table>
                 <thead>
                     <tr><th>Marker</th><th>Finding <span class="small">(tap for details)</span></th><th>Year</th><th>Link</th></tr>
@@ -59,6 +62,7 @@ def main():
                 <tbody>
 {"".join(row(r) for r in ordered)}                </tbody>
             </table>
+            </div>
         </div>
 '''
     open(os.path.join(ROOT, "research.html"), "w", encoding="utf-8").write(
