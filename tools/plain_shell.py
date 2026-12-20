@@ -48,9 +48,14 @@ CSS = """
             td:nth-child(4) { grid-row: 1; grid-column: 3; }
             td:nth-child(3) { grid-row: 1; grid-column: 2; }
         }
-        footer { border-top: 1px solid #DADADA; }
-        footer .bar { font-size: 0.85rem; color: #6B6B6B; }
-        footer p { margin: 0; max-width: none; }
+        .disclaimer { max-width: 800px; margin: 0 auto; padding: 0 2.5rem 4rem; text-align: center; }
+        .disclaimer p { font-size: 0.78rem; line-height: 1.6; color: #6B6B6B; font-weight: 300; max-width: none; margin: 0; }
+        footer { border-top: 1px solid transparent; border-image: linear-gradient(120deg, #FFFFFF 0%, #B9BDCB 14%, #F5F6FA 28%, #9298AA 42%, #E6DDFB 58%, #BFEEDD 74%, #A8ADBD 88%, #FFFFFF 100%) 1;
+            padding: 2rem 2.5rem; display: flex; justify-content: space-between; align-items: center; }
+        footer p { font-size: 0.78rem; line-height: 1.45; color: #6B6B6B; font-weight: 300; margin: 0; max-width: none; }
+        .footer-right { text-align: right; }
+        .footer-note { font-family: 'Fraunces', serif; font-style: italic; font-size: 0.95rem !important; color: #3D3D3D !important; margin-bottom: 0.3rem !important; }
+        @media (max-width: 768px) { footer { flex-direction: column; gap: 0.5rem; text-align: center; } .footer-right { text-align: center; } }
     </style>
 """
 
@@ -66,13 +71,16 @@ def header(current):
     </header>
 '''
 
-FOOTER = '''    <footer>
-        <div class="bar">
-            <p>OptimizeHer is an educational tool designed to provide general health information. It is not intended to be a substitute for professional medical advice, diagnosis, or treatment, and using it does not create a doctor-patient relationship. Always consult a qualified healthcare provider with questions about your health. Do not disregard professional medical advice or delay seeking it based on information from this app or website. If you think you may be having a medical emergency, call 911 or your local emergency number immediately.</p>
-            <p>© 2026 OptimizeHer LLC · All rights reserved</p>
-        </div>
-    </footer>
-'''
+def _home_footer():
+    """Disclaimer + footer copied straight from index.html, so every page's footer matches the home page."""
+    import os
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    idx = open(os.path.join(root, "index.html"), encoding="utf-8").read()
+    start = idx.index("    <!-- DISCLAIMER -->")
+    end = idx.index("</footer>", start) + len("</footer>")
+    return idx[start:end] + "\n"
+
+FOOTER = _home_footer()
 
 def page(title, current, body, extra_css="", body_class=""):
     return f'''<!DOCTYPE html>
