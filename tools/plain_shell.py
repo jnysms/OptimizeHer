@@ -14,9 +14,11 @@ CSS = """
         .logo .lo .m { display: block; }
         .logo .lo svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
         .logo .m { color: #28C490; } .logo .h { color: #7C6FD4; }
-        .bar nav { display: flex; gap: 1.5rem; font-size: 0.95rem; }
-        .bar nav a { text-decoration: none; padding: 0.3rem 0; }
-        .bar nav a[aria-current="page"], .bar nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+        .bar nav { display: flex; gap: 1.75rem; align-items: center; }
+        header .bar nav a { font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500; color: #1A1A1A; text-decoration: none;
+            padding: 0.4rem 0; border-bottom: 1.5px solid transparent; transition: border-color 0.2s ease, color 0.2s ease; }
+        header .bar nav a:hover, header .bar nav a[aria-current="page"] { border-bottom-color: #7C6FD4; color: #553BB0; text-decoration: none; }
+        @media (max-width: 600px) { .bar nav { gap: 1.1rem; } header .bar nav a { font-size: 0.88rem; } }
         main { max-width: 960px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
         h1 { font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 1rem; }
         h2 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 1.6rem; line-height: 1.25; margin: 3rem 0 1rem; }
