@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ | OptimizeHer</title>
+    <link rel="icon" href="favicon-32x32.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body { margin: 0; background: #FFFFFF; color: #1A1A1A; font: 400 17px/1.7 'DM Sans', sans-serif; }
+        a { color: #1A1A1A; }
+        header { border-bottom: 1.5px solid #1A1A1A; }
+        .bar { max-width: 960px; margin: 0 auto; padding: 1.1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+        .logo { font-family: 'Fraunces', serif; font-size: 1.35rem; text-decoration: none; letter-spacing: -0.02em; }
+        .logo .m { color: #28C490; } .logo .h { color: #7C6FD4; }
+        .bar nav { display: flex; gap: 1.5rem; font-size: 0.95rem; }
+        .bar nav a { text-decoration: none; padding: 0.3rem 0; }
+        .bar nav a[aria-current="page"], .bar nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+        main { max-width: 960px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+        h1 { font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 1rem; }
+        h2 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 1.6rem; line-height: 1.25; margin: 3rem 0 1rem; }
+        h3 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 1.2rem; margin: 1.75rem 0 0.35rem; }
+        p { margin: 0 0 1rem; max-width: 70ch; }
+        .lead { font-size: 1.1rem; color: #3D3D3D; }
+        .note { border-left: 3px solid #1A1A1A; padding: 0.25rem 0 0.25rem 1rem; margin: 1.5rem 0; }
+        .small { font-size: 0.85rem; color: #6B6B6B; }
+        ol { padding-left: 1.25rem; } li { margin-bottom: 0.5rem; }
+        .scroll { overflow-x: auto; margin-top: 1rem; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.92rem; min-width: 520px; }
+        th, td { text-align: left; vertical-align: top; padding: 0.85rem 0.75rem; border-bottom: 1px solid #DADADA; }
+        th { font-weight: 700; border-bottom: 1.5px solid #1A1A1A; white-space: nowrap; }
+        td .t { font-weight: 500; display: block; margin-bottom: 0.3rem; }
+        td .s { color: #3D3D3D; margin: 0.6rem 0 0.4rem; }
+        details summary { cursor: pointer; font-weight: 500; }
+        details p { max-width: 60ch; }
+        footer { border-top: 1px solid #DADADA; }
+        footer .bar { font-size: 0.85rem; color: #6B6B6B; }
+        footer p { margin: 0; max-width: none; }
+    </style>
+
+    <style>
+        body.faq { background:
+            radial-gradient(ellipse at 85% 5%, #E4D6FB 0%, transparent 50%),
+            radial-gradient(ellipse at 5% 95%, #CDEFE2 0%, transparent 50%),
+            linear-gradient(160deg, #F3EFFC 0%, #F7F5FA 45%, #EAF7F1 100%) fixed; }
+        body.faq header { background: rgba(255,255,255,.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+        body.faq main { max-width: 820px; }
+        body.faq h1 { text-shadow: 0 2px 0 rgba(255,255,255,.95), 0 6px 12px rgba(110,82,181,.14); }
+        body.faq h2 { font-size: 1.3rem; margin: 2.5rem 0 0.9rem; color: #553BB0; }
+        .faq-item { margin-bottom: 0.75rem; border-radius: 1rem;
+            background: linear-gradient(160deg, rgba(255,255,255,.92), rgba(247,244,255,.78)) padding-box,
+                        linear-gradient(150deg, #FFFFFF, rgba(195,181,247,.75), rgba(143,221,196,.75)) border-box;
+            border: 1px solid transparent;
+            box-shadow: inset 0 1px 0 #fff, 0 8px 20px -10px rgba(110,82,181,.28); }
+        .faq-item summary { list-style: none; cursor: pointer; padding: 1.05rem 3rem 1.05rem 1.25rem; position: relative; font-weight: 500; font-size: 1.02rem; min-height: 44px; }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary::after { content: '+'; position: absolute; right: 1.25rem; top: 50%; transform: translateY(-50%); font-family: 'Fraunces', serif; font-size: 1.5rem; color: #7C6FD4; transition: transform .2s ease; }
+        .faq-item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+        .faq-item summary:focus-visible { outline: 2px solid #7C6FD4; outline-offset: 2px; border-radius: 1rem; }
+        .faq-item .a { padding: 0 1.25rem 1.15rem; color: #3D3D3D; }
+        .faq-item .a p { margin: 0; }
+        .faq-item .a a { color: #553BB0; }
+        .faq-contact { margin-top: 2.5rem; }
+        @media (prefers-reduced-motion: reduce) { .faq-item summary::after { transition: none; } }
+    </style>
+</head>
+<body class="faq">
+    <header>
+        <div class="bar">
+            <a class="logo" href="index.html"><span class="m">Optimize</span><span class="h">Her</span></a>
+            <nav aria-label="Main"><a href="index.html">Home</a><a href="research.html">Research</a><a href="standards.html">Our Standards</a><a href="faq.html" aria-current="page">FAQ</a></nav>
+        </div>
+    </header>
+    <main>
+        <h1>Frequently Asked Questions</h1>
+        <p class="lead">Tap a question to see the answer.</p>
+
+        <h2>About OptimizeHer</h2>
+        <details class="faq-item" name="faq"><summary>What is OptimizeHer?</summary><div class="a"><p>An app that compares your lab results to standard ranges and to research-based optimal ranges, side by side, with the source for every range.</p></div></details>
+        <details class="faq-item" name="faq"><summary>Is this medical advice?</summary><div class="a"><p>No. It's an educational tool to help you understand your results and ask better questions. It doesn't diagnose or treat anything.</p></div></details>
+        <details class="faq-item" name="faq"><summary>Who is it for?</summary><div class="a"><p>Adult women who've been told their labs are "normal" but still don't feel well, or who simply want to understand their results better.</p></div></details>
+        <details class="faq-item" name="faq"><summary>When will it be available?</summary><div class="a"><p>It's coming soon to iOS and Android. We're finishing medical and technical reviews first, so it's right before launch.</p></div></details>
+
+        <h2>Using it</h2>
+        <details class="faq-item" name="faq"><summary>Which lab tests does it cover?</summary><div class="a"><p>It starts with TSH, ferritin, vitamin B12 and HDL cholesterol, with more markers added as the research meets our standards.</p></div></details>
+        <details class="faq-item" name="faq"><summary>Why only a few markers right now?</summary><div class="a"><p>We only include a marker when the research behind it is strong enough. We'd rather start small than guess.</p></div></details>
+        <details class="faq-item" name="faq"><summary>Can I use results from any lab?</summary><div class="a"><p>Yes. You type in the results you already have, from any lab.</p></div></details>
+        <details class="faq-item" name="faq"><summary>Do I need to order a special test?</summary><div class="a"><p>No. OptimizeHer works with the labs your doctor already ordered.</p></div></details>
+        <details class="faq-item" name="faq"><summary>How much will it cost?</summary><div class="a"><p>One flat price, with full access to everything. No tiers or subscriptions.</p></div></details>
+
+        <h2>The research</h2>
+        <details class="faq-item" name="faq"><summary>Where do the &quot;optimal&quot; ranges come from?</summary><div class="a"><p>From published research and international guidelines, with every source listed. See <a href="standards.html">Our Standards</a> and our <a href="research.html">research log</a>.</p></div></details>
+        <details class="faq-item" name="faq"><summary>Do the ranges account for differences between women?</summary><div class="a"><p>Some markers, like vitamin D and HbA1c, can differ by ancestry. We track that research separately and are working on how to show it.</p></div></details>
+        <details class="faq-item" name="faq"><summary>What should I do if my results fall outside a range?</summary><div class="a"><p>Bring them to your healthcare provider. OptimizeHer is meant to start that conversation, not replace it.</p></div></details>
+
+        <p class="faq-contact">Have a question that isn't here? <a href="index.html#contact" style="color:#553BB0;">Get in touch</a>.</p>
+        <script>
+            {
+                const items = document.querySelectorAll('.faq-item');
+                items.forEach(d => d.addEventListener('toggle', () => {
+                    if (d.open) items.forEach(o => { if (o !== d) o.open = false; });
+                }));
+            }
+        </script>
+    </main>
+    <footer>
+        <div class="bar">
+            <p>OptimizeHer is an educational tool designed to provide general health information. It is not intended to be a substitute for professional medical advice, diagnosis, or treatment, and using it does not create a doctor-patient relationship. Always consult a qualified healthcare provider with questions about your health. Do not disregard professional medical advice or delay seeking it based on information from this app or website. If you think you may be having a medical emergency, call 911 or your local emergency number immediately.</p>
+            <p>© 2026 OptimizeHer LLC · All rights reserved</p>
+        </div>
+    </footer>
+</body>
+</html>

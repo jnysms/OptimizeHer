@@ -44,7 +44,7 @@ def header(current):
     return f'''    <header>
         <div class="bar">
             <a class="logo" href="index.html"><span class="m">Optimize</span><span class="h">Her</span></a>
-            <nav aria-label="Main">{link("index.html", "Home")}{link("research.html", "Research")}{link("standards.html", "Our Standards")}</nav>
+            <nav aria-label="Main">{link("index.html", "Home")}{link("research.html", "Research")}{link("standards.html", "Our Standards")}{link("faq.html", "FAQ")}</nav>
         </div>
     </header>
 '''
@@ -57,7 +57,7 @@ FOOTER = '''    <footer>
     </footer>
 '''
 
-def page(title, current, body):
+def page(title, current, body, extra_css="", body_class=""):
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -66,8 +66,8 @@ def page(title, current, body):
     <title>{title}</title>
     <link rel="icon" href="favicon-32x32.png" />
     {FONTS}
-{CSS}</head>
-<body>
+{CSS}{extra_css}</head>
+<body class="{body_class}">
 {header(current)}    <main>
 {body}    </main>
 {FOOTER}</body>
