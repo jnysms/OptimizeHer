@@ -860,6 +860,614 @@
                 text-align: center;
             }
         }
+
+        /* ════════════════════════════════════════════════
+           IRIDESCENT LAYER (Dec 2026)
+           Subtle, mostly still. Delete this whole block
+           to return to the previous look.
+           ════════════════════════════════════════════════ */
+        :root {
+            --mint-sherbet: #BDEFD9;
+            --seafoam: #86D9BC;
+            --lilac: #D3BDF5;
+            --amethyst: #A57CEB;
+            --amethyst-deep: #6E52B5;
+            --holo: linear-gradient(120deg, #9FE7CB 0%, #C3B5F7 28%, #F2C8EC 48%, #B7A2F2 66%, #8EDDC4 100%);
+            --pearl: linear-gradient(145deg, #FFFFFF 0%, #F1ECFF 35%, #E2F8EF 70%, #FFFFFF 100%);
+            --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(165, 124, 235, 0.12);
+            --depth: 0 1px 2px rgba(80, 60, 140, 0.06), 0 10px 24px -6px rgba(110, 82, 181, 0.16), 0 28px 56px -18px rgba(77, 180, 150, 0.22);
+        }
+
+        /* Background: slightly richer sherbet wash */
+        .blob-1 { background: var(--lilac); opacity: 0.75; }
+        .blob-2 { background: var(--mint-sherbet); opacity: 0.8; }
+        .blob-4 { background: var(--amethyst); opacity: 0.16; }
+
+        /* Holographic logo */
+        .nav-logo > span {
+            background: linear-gradient(110deg, #28C490 0%, #4DD9A0 35%, #8F7BE0 70%, #A57CEB 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        nav {
+            background: rgba(252, 250, 255, 0.72);
+            border-bottom: 1px solid transparent;
+            border-image: var(--holo) 1;
+        }
+
+        /* Coming Soon pill: pearl fill + holographic rim */
+        .hero-eyebrow {
+            background: var(--pearl) padding-box, var(--holo) border-box;
+            border: 1.5px solid transparent;
+            color: var(--amethyst-deep);
+            box-shadow: var(--glass-edge), 0 6px 16px -6px rgba(110, 82, 181, 0.35);
+        }
+
+        .hero-eyebrow::before {
+            background: var(--holo);
+            box-shadow: 0 0 6px rgba(165, 124, 235, 0.7);
+        }
+
+        /* Headline: chrome-iridescent italic line */
+        h1 em,
+        h1 em[style] {
+            color: #1A1A1A !important;
+            text-shadow: 0 2px 0 rgba(255, 255, 255, 0.95), 0 6px 12px rgba(110, 82, 181, 0.18);
+            padding-right: 0.08em;
+        }
+
+
+        .section-label {
+            background: linear-gradient(90deg, #28C490, #A57CEB);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        /* Primary button: glossy ink with a holographic rim */
+        .btn-primary {
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 48%) padding-box,
+                linear-gradient(180deg, #2A2438, #141218) padding-box,
+                var(--holo) border-box;
+            border: 1.5px solid transparent;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 10px 22px -8px rgba(110, 82, 181, 0.55);
+        }
+
+        .btn-primary:hover {
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 50%) padding-box,
+                linear-gradient(120deg, #6E52B5, #A57CEB 55%, #4DBF9A) padding-box,
+                var(--holo) border-box;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 14px 28px -8px rgba(110, 82, 181, 0.55);
+        }
+
+        /* Phones: real depth under the stack */
+        .phone-frame {
+            filter: drop-shadow(0 2px 2px rgba(60, 40, 110, 0.08)) drop-shadow(0 22px 30px rgba(110, 82, 181, 0.22)) drop-shadow(0 40px 50px rgba(63, 185, 142, 0.14));
+        }
+
+        .hero-phones::after {
+            content: '';
+            position: absolute;
+            left: 15%;
+            right: 15%;
+            bottom: 2%;
+            height: 50px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(110, 82, 181, 0.28) 0%, rgba(77, 217, 160, 0.12) 45%, transparent 72%);
+            filter: blur(6px);
+            z-index: 0;
+        }
+
+        /* Marquee: holographic edges + shimmer-tinted words */
+        .marquee-wrap {
+            background: linear-gradient(180deg, #1D1A26, #121016);
+            border-top: 1.5px solid transparent;
+            border-bottom: 1.5px solid transparent;
+            border-image: var(--holo) 1;
+        }
+
+        .marquee-track span:not(.dot) {
+            background: linear-gradient(90deg, #E9E3FF, #C8F3E2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .marquee-track span.dot {
+            color: #B9A6F3;
+            opacity: 0.8;
+        }
+
+        /* Did You Know: frosted glass with an amethyst offset */
+        .did-you-know {
+            background:
+                linear-gradient(160deg, rgba(255, 255, 255, 0.78), rgba(240, 234, 255, 0.62)) padding-box,
+                var(--holo) border-box !important;
+            border: 1.5px solid transparent;
+            box-shadow: var(--glass-edge), -5px 5px 0 #6E52B5, var(--depth) !important;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 16px !important;
+        }
+
+        /* Feature cards: glass tiles that sit off the page */
+        .feature-card {
+            background:
+                linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(247, 244, 255, 0.7)) padding-box,
+                linear-gradient(150deg, rgba(255, 255, 255, 0.9), rgba(195, 181, 247, 0.6), rgba(143, 221, 196, 0.6)) border-box;
+            border: 1px solid transparent;
+            box-shadow: var(--glass-edge), var(--depth);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .feature-card::before,
+        .feature-card:hover::before {
+            display: none;
+        }
+
+        .feature-card:hover {
+            box-shadow: var(--glass-edge), 0 2px 4px rgba(80, 60, 140, 0.06), 0 18px 36px -8px rgba(110, 82, 181, 0.24), 0 36px 64px -20px rgba(77, 180, 150, 0.28);
+        }
+
+        /* Icon chips: pearly beads */
+        .feature-icon {
+            background:
+                radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.95) 0 12%, rgba(255, 255, 255, 0) 38%),
+                linear-gradient(140deg, #E7DCFF 0%, #CDB8F6 45%, #BDEFD9 100%);
+            color: var(--amethyst-deep);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 0.95rem;
+            box-shadow: inset 0 -3px 6px rgba(110, 82, 181, 0.2), inset 0 2px 3px rgba(255, 255, 255, 0.9), 0 6px 12px -4px rgba(110, 82, 181, 0.35);
+        }
+
+        /* Quote band: iridescent satin */
+        .quote-section {
+            background:
+                radial-gradient(ellipse at 15% 0%, rgba(255, 255, 255, 0.7), transparent 55%),
+                radial-gradient(ellipse at 85% 100%, rgba(255, 255, 255, 0.5), transparent 50%),
+                linear-gradient(115deg, #DCCFFB 0%, #EAD3F2 30%, #D8F3E8 62%, #C9B8F5 100%);
+            border-top: 1px solid rgba(255, 255, 255, 0.9);
+            border-bottom: 1px solid rgba(165, 124, 235, 0.25);
+        }
+
+        /* Step numbers: glossy pearls */
+        .steps::before {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #A57CEB, #F2C8EC, #7FD8BE, transparent);
+        }
+
+        .step-num {
+            background:
+                radial-gradient(circle at 32% 24%, #FFFFFF 0 14%, rgba(255, 255, 255, 0) 40%),
+                linear-gradient(150deg, #F4EFFF 0%, #DCCDFB 45%, #C9F0E0 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            color: var(--amethyst-deep);
+            box-shadow: 0 0 0 6px rgba(250, 250, 247, 0.6), inset 0 -4px 8px rgba(110, 82, 181, 0.22), 0 10px 20px -6px rgba(110, 82, 181, 0.4);
+        }
+
+        /* CTA: deep amethyst night with glowing orbs */
+        .cta-card {
+            background:
+                linear-gradient(160deg, #241D36 0%, #15121C 60%, #10231E 100%) padding-box,
+                var(--holo) border-box;
+            border: 1.5px solid transparent;
+            box-shadow: 0 30px 60px -24px rgba(110, 82, 181, 0.55), 0 12px 30px -12px rgba(40, 160, 130, 0.3);
+        }
+
+        .cta-card::before { opacity: 0.35; background: radial-gradient(circle, #A57CEB 0%, transparent 60%); }
+        .cta-card::after { opacity: 0.25; background: radial-gradient(circle, #4DD9A0 0%, transparent 60%); }
+
+        footer {
+            border-top: 1px solid transparent;
+            border-image: var(--holo) 1;
+        }
+
+
+        /* White lift shadow on dark headings */
+        h1,
+        .section-title,
+        .feature-card h3,
+        .step h3,
+        .quote-inner blockquote,
+        .quote-inner blockquote strong {
+            text-shadow: 0 2px 0 rgba(255, 255, 255, 0.95), 0 6px 12px rgba(110, 82, 181, 0.16);
+        }
+
+        .hero-desc,
+        .did-you-know li,
+        .feature-card p,
+        .step p {
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+        }
+
+
+        /* ── DEPTH PASS ── */
+
+        /* Pearl background across the whole page */
+        body { background: #F4F1FB; }
+
+        .page-bg {
+            background:
+                linear-gradient(118deg, transparent 18%, rgba(255, 255, 255, 0.75) 26%, transparent 36%),
+                linear-gradient(118deg, transparent 58%, rgba(255, 255, 255, 0.55) 66%, transparent 76%),
+                radial-gradient(ellipse at 80% 10%, #E4D6FB 0%, transparent 55%),
+                radial-gradient(ellipse at 10% 90%, #CDEFE2 0%, transparent 55%),
+                radial-gradient(ellipse at 60% 60%, #F6E3F3 0%, transparent 50%),
+                linear-gradient(160deg, #EFE9FC 0%, #F7EEF8 35%, #E6F6EF 70%, #E9E2FA 100%);
+        }
+
+        .step-num { box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.55), inset 0 -4px 8px rgba(110, 82, 181, 0.22), 0 10px 20px -6px rgba(110, 82, 181, 0.4); }
+
+        /* Raised glass sections */
+        .features,
+        .how-it-works {
+            width: calc(100% - 2.5rem);
+            margin: 3rem auto;
+            border-radius: 2rem;
+            background:
+                linear-gradient(165deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.5) 100%) padding-box,
+                linear-gradient(150deg, #FFFFFF 0%, rgba(195, 181, 247, 0.8) 45%, rgba(143, 221, 196, 0.8) 100%) border-box;
+            border: 1.5px solid transparent;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow:
+                inset 0 2px 0 rgba(255, 255, 255, 1),
+                0 3px 6px rgba(80, 60, 140, 0.06),
+                0 30px 60px -20px rgba(110, 82, 181, 0.28),
+                0 70px 110px -40px rgba(63, 185, 142, 0.25);
+        }
+
+        @media (max-width: 768px) {
+            .features, .how-it-works { width: calc(100% - 1.25rem); border-radius: 1.5rem; padding-left: 1.25rem; padding-right: 1.25rem; }
+        }
+
+
+        /* ── DID YOU KNOW: stat tiles ── */
+        .dyk { margin-top: 1rem; }
+
+        .dyk-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #28C490;
+            margin-bottom: 1.25rem;
+            text-shadow: 0 2px 0 rgba(255, 255, 255, 0.95);
+        }
+
+        .dyk-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
+        .dyk-card {
+            border-radius: 1.5rem;
+            padding: 1.75rem 1.5rem;
+            background:
+                linear-gradient(160deg, rgba(255, 255, 255, 0.88), rgba(244, 238, 255, 0.72)) padding-box,
+                linear-gradient(150deg, rgba(255, 255, 255, 0.95), rgba(195, 181, 247, 0.7), rgba(143, 221, 196, 0.7)) border-box;
+            border: 1px solid transparent;
+            box-shadow: var(--glass-edge), var(--depth);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .dyk-stat {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.6rem, 4.5vw, 3.6rem);
+            font-weight: 500;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #4B3699 0%, #7C5BD6 45%, #B99BF2 75%, #6E52B5 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.95)) drop-shadow(0 6px 10px rgba(110, 82, 181, 0.2));
+        }
+
+        .dyk-text {
+            font-size: 0.92rem;
+            line-height: 1.65;
+            color: #3a3a3a;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+        }
+
+        .dyk-text a {
+            color: #7C6FD4;
+            text-decoration: underline;
+            font-size: 0.82rem;
+        }
+
+        @media (max-width: 900px) {
+            .dyk-grid { grid-template-columns: minmax(0, 1fr); }
+        }
+
+
+        .dyk-stat { margin-bottom: 0.6rem; }
+
+        .dyk-label {
+            font-family: 'Fraunces', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            line-height: 1.3;
+            color: #1A1A1A;
+            margin-bottom: 0.85rem;
+            text-shadow: 0 2px 0 rgba(255, 255, 255, 0.95), 0 6px 12px rgba(110, 82, 181, 0.14);
+        }
+
+
+        /* ── QUOTE: bigger statement band ── */
+        .quote-section { padding: 8rem 2.5rem; }
+
+        .quote-inner { max-width: 980px; }
+
+        .quote-inner blockquote {
+            font-size: clamp(1.9rem, 4vw, 3.1rem);
+            line-height: 1.3;
+            margin-bottom: 2rem;
+            color: #2B2B2B;
+        }
+
+        .quote-inner blockquote strong {
+            font-weight: 600;
+            background: linear-gradient(135deg, #4B3699 0%, #7C5BD6 45%, #B99BF2 75%, #6E52B5 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: none;
+            filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.95)) drop-shadow(0 6px 10px rgba(110, 82, 181, 0.2));
+        }
+
+        .quote-source { font-size: 0.85rem; }
+
+        @media (max-width: 768px) {
+            .quote-section { padding: 5rem 1.5rem; }
+        }
+
+
+        /* ── QUOTE v2: bold statement on holographic satin ── */
+        .quote-section {
+            padding: 9rem 2.5rem;
+            background:
+                linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.55) 30%, transparent 42%),
+                linear-gradient(115deg, transparent 60%, rgba(255, 255, 255, 0.4) 68%, transparent 78%),
+                radial-gradient(ellipse at 10% 20%, #C9A6F5 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 80%, #7FD8BE 0%, transparent 50%),
+                radial-gradient(ellipse at 55% 50%, #F2C8EC 0%, transparent 55%),
+                linear-gradient(120deg, #B996F0 0%, #E3C4F2 35%, #BFEBDD 65%, #A98BEB 100%);
+            border-top: 2px solid rgba(255, 255, 255, 0.9);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.9);
+            box-shadow: inset 0 30px 60px -30px rgba(255, 255, 255, 0.7), inset 0 -40px 60px -30px rgba(75, 54, 153, 0.25);
+        }
+
+        .quote-inner blockquote {
+            font-family: 'DM Sans', sans-serif;
+            font-style: normal;
+            font-weight: 700;
+            font-size: clamp(2rem, 4.4vw, 3.4rem);
+            line-height: 1.18;
+            letter-spacing: -0.025em;
+            color: #1A1A1A;
+            text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9), 0 10px 24px rgba(75, 54, 153, 0.25);
+        }
+
+        .quote-inner blockquote strong {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-weight: 600;
+            background: linear-gradient(135deg, #2E1D73 0%, #5A3CB8 50%, #3A2590 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.95)) drop-shadow(0 8px 14px rgba(46, 29, 115, 0.3));
+        }
+
+        .quote-source, .quote-source a { color: #2E1D73 !important; font-weight: 600; }
+
+        @media (max-width: 768px) {
+            .quote-section { padding: 5.5rem 1.5rem; }
+        }
+
+
+        .footer-right { text-align: right; }
+        .footer-note {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-size: 0.95rem !important;
+            color: var(--ink-soft) !important;
+            margin-bottom: 0.3rem;
+        }
+        @media (max-width: 768px) { .footer-right { text-align: center; } }
+
+
+
+        /* ════════════════════════════════════════════════
+           Y2K PALETTE (chrome, silver, moodboard sherbet)
+           Delete this block to return to the v2 foundation colors.
+           ════════════════════════════════════════════════ */
+        :root {
+            --mint: #7FE3BF;
+            --mint-light: #B8EED9;
+            --mint-pale: #E2F8EF;
+            --sage: #3FBF9C;
+            --lavender: #9B7FE6;
+            --lavender-light: #CDB8F6;
+            --silver: #C9CCD8;
+            /* chrome rim: silver with a soft iridescent tint */
+            --holo: linear-gradient(120deg, #FFFFFF 0%, #B9BDCB 14%, #F5F6FA 28%, #9298AA 42%, #E6DDFB 58%, #BFEEDD 74%, #A8ADBD 88%, #FFFFFF 100%);
+            --chrome-mint: linear-gradient(180deg, #4CC9A6 0%, #38B592 100%);
+            --chrome-lilac: linear-gradient(180deg, #7A5CD8 0%, #553BB0 100%);
+            --chrome-silver: linear-gradient(180deg, #5C6175 0%, #B9BECD 38%, #FFFFFF 50%, #A6ABBD 58%, #4E5366 100%);
+        }
+
+        /* Silver pearl background */
+        body { background: #EEEFF5; }
+
+        .page-bg {
+            background:
+                linear-gradient(118deg, transparent 16%, rgba(255, 255, 255, 0.55) 24%, rgba(214, 218, 230, 0.2) 28%, transparent 36%),
+                linear-gradient(118deg, transparent 56%, rgba(255, 255, 255, 0.45) 64%, rgba(206, 210, 224, 0.15) 68%, transparent 76%),
+                radial-gradient(ellipse at 82% 8%, #DCCDFA 0%, transparent 52%),
+                radial-gradient(ellipse at 8% 92%, #C8F0E2 0%, transparent 52%),
+                radial-gradient(ellipse at 55% 55%, #E4E6EE 0%, transparent 55%),
+                linear-gradient(160deg, #ECE7FA 0%, #F1F2F7 35%, #E3F5EE 68%, #E6E1F8 100%);
+        }
+
+        .blob-1 { background: #D7C3F7; opacity: 0.6; }
+        .blob-2 { background: #BDEFDC; opacity: 0.7; }
+        .blob-3 { background: #D5D8E4; opacity: 0.5; }
+        .blob-4 { background: #B59BEE; opacity: 0.14; }
+        .blob-5 { background: #CFEFE4; opacity: 0.4; }
+
+        /* Chrome mint on heading italics */
+        .section-title em {
+            background: var(--chrome-mint);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: none;
+            filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.95)) drop-shadow(0 4px 8px rgba(46, 158, 128, 0.22));
+            padding-right: 0.08em;
+        }
+
+        .dyk-title {
+            background: linear-gradient(180deg, #4CC7A3 0%, #2F9F82 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: none;
+            display: inline-block;
+            filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.95));
+        }
+
+        .section-label { background: linear-gradient(90deg, #3FBF9C, #8C7AD8 60%, #9298AA); -webkit-background-clip: text; background-clip: text; }
+
+        /* Chrome amethyst on big numbers and the quote stat */
+        .dyk-stat,
+        .quote-inner blockquote strong {
+            background: var(--chrome-lilac);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .feature-icon,
+        .step-num { color: #4E3AA8; }
+
+        .feature-icon {
+            background:
+                radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.95) 0 12%, rgba(255, 255, 255, 0) 38%),
+                linear-gradient(140deg, #F2F3F8 0%, #DCCDFB 40%, #C9CEDC 70%, #C8F0E2 100%);
+        }
+
+        .step-num {
+            background:
+                radial-gradient(circle at 32% 24%, #FFFFFF 0 14%, rgba(255, 255, 255, 0) 40%),
+                linear-gradient(150deg, #FFFFFF 0%, #D9DCE6 35%, #DCCDFB 65%, #C8F0E2 100%);
+            border: 2px solid transparent;
+            background-origin: border-box;
+        }
+
+        /* Chrome buttons */
+        .btn-primary {
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 48%) padding-box,
+                linear-gradient(180deg, #2C2A36, #121118) padding-box,
+                var(--holo) border-box;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary:hover {
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 50%) padding-box,
+                linear-gradient(120deg, #6E52B5, #9B7FE6 55%, #5FD1AE) padding-box,
+                var(--holo) border-box;
+        }
+
+        #contact-submit {
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 50%),
+                linear-gradient(135deg, #4DD9A0 0%, #7FC9D8 50%, #7C6FD4 100%) !important;
+            color: #1A1A1A !important;
+            border: 1px solid rgba(255, 255, 255, 0.55) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 10px 24px -8px rgba(124, 111, 212, 0.6);
+        }
+
+        .hero-eyebrow { color: #4E3AA8; }
+        .hero-eyebrow::before { background: var(--chrome-lilac); }
+
+        /* Quote band: add silver streaks */
+        .quote-section {
+            background:
+                linear-gradient(115deg, transparent 18%, rgba(255, 255, 255, 0.45) 27%, rgba(200, 204, 218, 0.15) 31%, transparent 40%),
+                linear-gradient(115deg, transparent 58%, rgba(255, 255, 255, 0.35) 66%, rgba(200, 204, 218, 0.1) 70%, transparent 78%),
+                radial-gradient(ellipse at 10% 20%, #C2A3F4 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 80%, #8EE0C4 0%, transparent 50%),
+                radial-gradient(ellipse at 55% 50%, #E6E8F0 0%, transparent 55%),
+                linear-gradient(120deg, #B99AF0 0%, #DCD3F2 35%, #C6EEDF 65%, #AE95EC 100%);
+        }
+
+        .cta-card::after { background: radial-gradient(circle, #7FE3BF 0%, transparent 60%); }
+
+
+        .coming-soon-line {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            text-align: center;
+            color: var(--ink);
+            margin: -2.5rem auto 3.5rem;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 0 rgba(255, 255, 255, 0.95), 0 6px 12px rgba(110, 82, 181, 0.16);
+        }
+
+
+        /* ── QUOTE v3: floating glass card ── */
+        .quote-section {
+            background: none !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 5rem 1.25rem;
+        }
+
+        .quote-inner {
+            max-width: 1000px;
+            padding: 4.5rem 3.5rem;
+            border-radius: 2rem;
+            background:
+                linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(244, 240, 255, 0.72)) padding-box,
+                linear-gradient(120deg, #FFFFFF 0%, #B9BDCB 22%, #F5F6FA 42%, #E6DDFB 64%, #BFEEDD 84%, #FFFFFF 100%) border-box;
+            border: 2px solid transparent;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow:
+                inset 0 2px 0 rgba(255, 255, 255, 1),
+                0 3px 6px rgba(80, 60, 140, 0.06),
+                0 30px 60px -20px rgba(110, 82, 181, 0.35),
+                0 60px 100px -40px rgba(63, 185, 142, 0.25);
+        }
+
+        .quote-inner blockquote strong {
+            background: none;
+            color: #553BB0;
+            -webkit-text-fill-color: #553BB0;
+        }
+
+        @media (max-width: 768px) {
+            .quote-section { padding: 3.5rem 0.75rem; }
+            .quote-inner { padding: 3rem 1.5rem; border-radius: 1.5rem; }
+        }
+
     </style>
 </head>
 
@@ -879,14 +1487,14 @@
         <div class="nav-logo"
             style="display:flex;align-items:center;font-family:'Fraunces',serif;font-size:1.4rem;font-weight:400;letter-spacing:-0.03em;line-height:1;">
             <span style="position:relative;display:inline-block;line-height:1;">
-                <span style="display:block;line-height:1;color:#28C490;">O</span>
+                <span class="lg-o" style="display:block;line-height:1;color:#28C490;">O</span>
                 <svg style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;"
                     viewBox="0 0 60 70" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <line x1="15" y1="50%" x2="47" y2="50%" stroke="#4DD9A0" stroke-width="4" stroke-linecap="round" />
                     <circle cx="34" cy="50%" r="6" fill="#28C490" />
                 </svg>
             </span>
-            <span style="color:#28C490;">ptimize</span><span style="color:#7C6FD4;">Her</span>
+            <span class="lg-m" style="color:#28C490;">ptimize</span><span class="lg-h" style="color:#7C6FD4;">Her</span>
         </div>
     </nav>
 
@@ -898,7 +1506,7 @@
             <h1>You're Not Crazy.<br><em style="color:#1A1A1A;">Lab Ranges Are.</em></h1>
             <p class="hero-desc">
                 As women, we're often told our labs are "normal", even when our symptoms say
-                otherwise.<br><br>OptimizeHer gives you a fuller picture. Optimal ranges, peer-reviewed research, and findings that reflect your reality.
+                otherwise. OptimizeHer gives you a fuller picture.<br><br>Compare your labs to optimal ranges from published research, so you can see what "normal" misses.
             </p>
             <div class="hero-actions">
                 <button class="btn-primary"
@@ -948,31 +1556,27 @@
     <!-- FEATURES -->
     <section class="features" style="padding-bottom:3rem;">
         <p class="section-label reveal">What You'll Discover</p>
-        <h2 class="section-title reveal">For decades, women were left out of the research that shapes medicine. The gap still shows.</h2>
+        <h2 class="section-title reveal">Women were left out of medical research for decades, and that gap still follows us into the doctor's office today.</h2>
 
-        <div class="did-you-know reveal"
-            style="background:#E8E5F8;box-shadow:-4px 4px 0 #000;border-radius:12px;padding:2rem 2.5rem;margin:2rem auto 0;max-width:760px;text-align:left;">
-            <p style="font-family:'Fraunces',serif;font-size:1.1rem;color:#28C490;margin-bottom:1rem;font-weight:600;">
-                Did You Know?</p>
-            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.85rem;">
-                <li style="color:#3a3a3a;font-size:0.95rem;line-height:1.6;">In 1977, the FDA recommended excluding
-                    women of childbearing age from early drug trials. It wasn't until 1993 that federal law required
-                    NIH-funded research to include women. <a href="https://orwh.od.nih.gov/toolkit/recruitment/history"
-                        target="_blank" rel="noopener"
-                        style="color:#7C6FD4;text-decoration:underline;font-size:0.85rem;">NIH Office of Research on
-                        Women's Health</a></li>
-                <li style="color:#3a3a3a;font-size:0.95rem;line-height:1.6;">In a 2025 survey of U.S. medical students,
-                    only about 1 in 5 could identify a sex- and gender-based medicine curriculum at their school, down
-                    from nearly 1 in 3 in 2016. <a href="https://www.researchsquare.com/article/rs-10552908/v1"
-                        target="_blank" rel="noopener"
-                        style="color:#7C6FD4;text-decoration:underline;font-size:0.85rem;">Research Square (2026)</a></li>
-                <li style="color:#3a3a3a;font-size:0.95rem;line-height:1.6;">Women are still underrepresented in
-                    research today. A study of over 1,400 U.S. drug and device trials found women averaged just 41% of
-                    participants, and in psychiatric trials, 42%, even though women make up 60% of people with
-                    psychiatric disorders. <a href="https://partners.time.com/7171341/gender-gap-medical-research/"
-                        target="_blank" rel="noopener"
-                        style="color:#7C6FD4;text-decoration:underline;font-size:0.85rem;">TIME (2024)</a></li>
-            </ul>
+        <div class="dyk">
+            <p class="dyk-title reveal">Did You Know?</p>
+            <div class="dyk-grid">
+                <div class="dyk-card reveal">
+                    <p class="dyk-stat">1993</p>
+                    <p class="dyk-label">The year NIH-funded research had to start including women</p>
+                    <p class="dyk-text">In 1977, the FDA recommended excluding women of childbearing age from early drug trials. It wasn't until 1993 that federal law required NIH-funded research to include women. <a href="https://orwh.od.nih.gov/toolkit/recruitment/history" target="_blank" rel="noopener">NIH Office of Research on Women's Health</a></p>
+                </div>
+                <div class="dyk-card reveal">
+                    <p class="dyk-stat">1 in 5</p>
+                    <p class="dyk-label">Medical students who could identify sex- and gender-based training at their school</p>
+                    <p class="dyk-text">In a 2025 survey of U.S. medical students, only about 1 in 5 could identify a sex- and gender-based medicine curriculum at their school, down from nearly 1 in 3 in 2016. <a href="https://www.researchsquare.com/article/rs-10552908/v1" target="_blank" rel="noopener">Research Square (2026)</a></p>
+                </div>
+                <div class="dyk-card reveal">
+                    <p class="dyk-stat">41%</p>
+                    <p class="dyk-label">Women's average share of participants in U.S. drug and device trials</p>
+                    <p class="dyk-text">Women are still underrepresented in research today. A study of over 1,400 U.S. drug and device trials found women averaged just 41% of participants, and in psychiatric trials, 42%, even though women make up 60% of people with psychiatric disorders. <a href="https://partners.time.com/7171341/gender-gap-medical-research/" target="_blank" rel="noopener">TIME (2024)</a></p>
+                </div>
+            </div>
         </div>
 
     </section>
@@ -980,10 +1584,7 @@
     <!-- SCIENCE BEHIND IT -->
     <section class="features" style="padding-top:3rem;">
         <p class="section-label reveal">The Science Behind It</p>
-        <h2 class="section-title reveal">This isn't a wellness trend. It's <em>traceable research.</em></h2>
-        <p class="reveal"
-            style="max-width:640px;margin:0 auto 3rem;text-align:center;color:#555;font-size:1rem;line-height:1.7;">
-            Every optimal range in OptimizeHer is traceable to published, peer-reviewed research.</p>
+        <h2 class="section-title reveal">Every range comes from published research, <em>and every source is listed for you to see.</em></h2>
 
         <div class="features-grid science-grid" style="gap:1rem;">
             <div class="feature-card reveal" style="padding:1.25rem;">
@@ -1011,11 +1612,6 @@
                     lowest heart risk for women, and that higher isn't always better.</p>
             </div>
         </div>
-
-        <p class="reveal"
-            style="text-align:center;margin-top:2.5rem;font-size:0.95rem;color:#777;max-width:580px;margin-left:auto;margin-right:auto;">
-            Every range comes from peer-reviewed medical research, and every source is cited. If it isn't cited, it
-            isn't in the app.</p>
     </section>
 
     <!-- QUOTE -->
@@ -1031,24 +1627,23 @@
     <!-- HOW IT WORKS -->
     <section class="how-it-works" id="how-it-works">
         <p class="section-label reveal">How It Works</p>
-        <h2 class="section-title reveal">Three steps to <em>clarity.</em></h2>
+        <h2 class="section-title reveal">Make sense of your own labs, <em>so you can keep the conversation going after "normal."</em></h2>
 
         <div class="steps">
             <div class="step reveal">
                 <div class="step-num">1</div>
                 <h3>Enter Your Values</h3>
-                <p>Input your recent lab results directly into the app. No account required, no data shared — everything
-                    stays on your device.</p>
+                <p>Enter your recent lab results. No account needed, and everything stays on your device.</p>
             </div>
             <div class="step reveal">
                 <div class="step-num">2</div>
                 <h3>See Your Analysis</h3>
-                <p>Instantly compare your results against research-backed optimal ranges, with clear visual indicators.</p>
+                <p>See where your results fall compared to both standard "normal" ranges and optimal ranges for that marker.</p>
             </div>
             <div class="step reveal">
                 <div class="step-num">3</div>
-                <h3>Bring It to Your Doctor</h3>
-                <p>See the research behind each range, with sources you can share at your next appointment.</p>
+                <h3>Talk to Your Doctor</h3>
+                <p>Share what you found, sources included, and feel more empowered to ask those lingering questions.</p>
             </div>
         </div>
     </section>
@@ -1057,14 +1652,9 @@
     <section class="cta-section">
         <div class="cta-card">
 
-            <!-- FOUNDER NOTE -->
-            <p style="font-family:'Fraunces',serif;font-size:clamp(1.4rem,2.5vw,2rem);font-weight:400;color:var(--cream);line-height:1.35;letter-spacing:-0.02em;margin-bottom:3rem;position:relative;z-index:1;">
-                Built by a woman who was told her labs were normal.
-            </p>
-
             <!-- CONTACT FORM -->
             <div style="max-width:520px;margin:0 auto;position:relative;z-index:1;">
-                <h3 style="font-family:'Fraunces',serif;font-size:1.4rem;font-weight:400;color:var(--cream);margin-bottom:1.75rem;letter-spacing:-0.01em;">
+                <h3 style="font-family:'Fraunces',serif;font-size:clamp(2rem,3.6vw,2.8rem);font-weight:400;line-height:1.1;letter-spacing:-0.02em;color:var(--cream);margin-bottom:2rem;letter-spacing:-0.01em;">
                     Get in Touch
                 </h3>
                 <form id="contact-form" action="https://formspree.io/f/xnppzyyn" method="POST"
@@ -1127,13 +1717,11 @@
                 </script>
             </div>
 
-            <!-- CLOSING LINE -->
-            <p style="margin-top:3rem;font-size:0.8rem;color:rgba(250,250,247,0.35);letter-spacing:0.04em;text-transform:uppercase;position:relative;z-index:1;">
-                Coming soon to iOS and Android.
-            </p>
-
         </div>
     </section>
+
+    <!-- COMING SOON -->
+    <p class="coming-soon-line">Coming soon to iOS and Android.</p>
 
     <!-- DISCLAIMER -->
     <div class="disclaimer">
@@ -1145,16 +1733,19 @@
         <div class="logo"
             style="display:flex;align-items:center;font-family:'Fraunces',serif;font-size:1.1rem;font-weight:400;letter-spacing:-0.03em;line-height:1;">
             <span style="position:relative;display:inline-block;line-height:1;">
-                <span style="display:block;line-height:1;color:#28C490;">O</span>
+                <span class="lg-o" style="display:block;line-height:1;color:#28C490;">O</span>
                 <svg style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;"
                     viewBox="0 0 60 70" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <line x1="15" y1="50%" x2="47" y2="50%" stroke="#4DD9A0" stroke-width="4" stroke-linecap="round" />
                     <circle cx="34" cy="50%" r="6" fill="#28C490" />
                 </svg>
             </span>
-            <span style="color:#28C490;">ptimize</span><span style="color:#7C6FD4;">Her</span>
+            <span class="lg-m" style="color:#28C490;">ptimize</span><span class="lg-h" style="color:#7C6FD4;">Her</span>
         </div>
-        <p>© 2026 OptimizeHer LLC · All rights reserved</p>
+        <div class="footer-right">
+            <p class="footer-note">Built by a woman who has been told her labs were normal.</p>
+            <p>© 2026 OptimizeHer LLC · All rights reserved</p>
+        </div>
     </footer>
 
     <script>
