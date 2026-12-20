@@ -49,8 +49,7 @@ def main():
     body = f'''        <span class="pill">Research in progress</span>
         <h1>Research Log, <em>Open to Everyone.</em></h1>
         <p class="lead">What our monthly research has found so far, following <a href="standards.html">our standards</a>.</p>
-        <p class="note"><strong>Research in progress, not yet medically reviewed.</strong> Not medical advice.</p>
-        <p class="small">{len(rows)} full-text findings · {n_outcome} linked to health outcomes · {n_women} with results for women · Last updated {esc(data["updated"])}</p>
+        <p class="small">Not yet medically reviewed · Not medical advice · {len(rows)} findings · Updated {esc(data["updated"])}</p>
 
         <div class="panel scroll">
             <table>
