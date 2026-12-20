@@ -66,7 +66,7 @@ def header(current):
     return f'''    <header>
         <div class="bar">
             <a class="logo" href="index.html" aria-label="OptimizeHer home"><span class="lo"><span class="m">O</span><svg viewBox="0 0 60 70" preserveAspectRatio="none" fill="none" aria-hidden="true"><line x1="15" y1="50%" x2="47" y2="50%" stroke="#4DD9A0" stroke-width="4" stroke-linecap="round" /><circle cx="34" cy="50%" r="6" fill="#28C490" /></svg></span><span class="m">ptimize</span><span class="h">Her</span></a>
-            <nav aria-label="Main">{link("index.html", "Home")}{link("research.html", "Research")}{link("standards.html", "Our Standards")}{link("faq.html", "FAQ")}</nav>
+            <nav aria-label="Main">{link("index.html", "Home")}{link("about.html", "About")}{link("research.html", "Research")}{link("standards.html", "Our Standards")}{link("faq.html", "FAQ")}</nav>
         </div>
     </header>
 '''
