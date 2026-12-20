@@ -52,8 +52,7 @@ def main():
         <div class="panel">
             <div class="panel-intro">
                 <p class="lead">What Our Monthly Research Has Found So Far, Following <a href="standards.html">Our Standards</a>:</p>
-                <p class="small">Not yet medically reviewed · Not medical advice · {len(rows)} findings · Updated {esc(data["updated"])}</p>
-                <p class="small">Some markers here are still being researched and may not be in the app at launch.</p>
+                <p class="intro-sub">{len(rows)} findings, updated {esc(data["updated"])}. Not yet medically reviewed, and some markers may not be in the app at launch.</p>
             </div>
             <div class="scroll">
             <table>
