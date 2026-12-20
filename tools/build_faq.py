@@ -13,8 +13,7 @@ GROUPS = [
         ("When will it be available?", "It's coming soon to iOS and Android. We're finishing medical and technical reviews first, so it's right before launch."),
     ]),
     ("Using It", [
-        ("Which lab tests does it cover?", "It starts with TSH, ferritin, vitamin B12 and HDL cholesterol, with more markers added as the research meets our standards."),
-        ("Why only a few markers right now?", "We only include a marker when the research behind it is strong enough. We'd rather start small than guess."),
+        ("Which lab tests does it cover?", "Common labs women often have checked. We only include a marker once the research behind it meets <a href=\"standards.html\">our standards</a>, and the full list will be shared closer to launch."),
         ("Can I use results from any lab?", "Yes. You type in the results you already have, from any lab."),
         ("Do I need to order a special test?", "No. OptimizeHer works with the labs your doctor already ordered."),
         ("How much will it cost?", "One flat price, with full access to everything. No tiers or subscriptions."),
