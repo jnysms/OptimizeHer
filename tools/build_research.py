@@ -47,7 +47,7 @@ def main():
     ordered = sorted(rows, key=lambda r: (markers.index(r["marker"]), -int(r["date"][:4])))
 
     body = f'''        <span class="pill">Research in progress</span>
-        <h1>Research Log, <em>Open to Everyone.</em></h1>
+        <h1>Research Log</h1>
 
         <div class="panel">
             <div class="panel-intro">
