@@ -33,7 +33,6 @@ EXTRA_CSS = """
             radial-gradient(ellipse at 5% 95%, #CDEFE2 0%, transparent 50%),
             linear-gradient(160deg, #F3EFFC 0%, #F7F5FA 45%, #EAF7F1 100%) fixed; }
         body.faq header { background: rgba(255,255,255,.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-        body.faq main { max-width: 820px; }
         body.faq h1 { text-shadow: 0 2px 0 rgba(255,255,255,.95), 0 6px 12px rgba(110,82,181,.14); }
         body.faq h2 { font-size: 1.3rem; margin: 2.5rem 0 0.9rem; color: #553BB0; }
         .faq-item { margin-bottom: 0.75rem; border-radius: 1rem;

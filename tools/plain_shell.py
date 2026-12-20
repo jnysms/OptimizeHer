@@ -8,7 +8,7 @@ CSS = """
         body { margin: 0; background: #FFFFFF; color: #1A1A1A; font: 400 17px/1.7 'DM Sans', sans-serif; }
         a { color: #1A1A1A; }
         header { border-bottom: 1.5px solid #1A1A1A; }
-        .bar { max-width: 960px; margin: 0 auto; padding: 1.1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+        .bar { max-width: none; margin: 0; padding: 1.25rem 2.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
         .logo { display: flex; align-items: center; font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 400; line-height: 1; text-decoration: none; letter-spacing: -0.03em; }
         .logo .lo { position: relative; display: inline-block; line-height: 1; }
         .logo .lo .m { display: block; }
@@ -19,7 +19,8 @@ CSS = """
             padding: 0.4rem 0; border-bottom: 1.5px solid transparent; transition: border-color 0.2s ease, color 0.2s ease; }
         header .bar nav a:hover, header .bar nav a[aria-current="page"] { border-bottom-color: #7C6FD4; color: #553BB0; text-decoration: none; }
         @media (max-width: 600px) { .bar nav { gap: 1.1rem; } header .bar nav a { font-size: 0.88rem; } }
-        main { max-width: 960px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+        main { max-width: 1200px; margin: 0 auto; padding: 3.5rem 2.5rem 4rem; }
+        @media (max-width: 600px) { .bar { padding: 1rem 1.25rem; } main { padding: 2.5rem 1.25rem 3rem; } }
         h1 { font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 1rem; }
         h2 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 1.6rem; line-height: 1.25; margin: 3rem 0 1rem; }
         h3 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 1.2rem; margin: 1.75rem 0 0.35rem; }
@@ -88,7 +89,6 @@ SOFT_CSS = """
             radial-gradient(ellipse at 5% 95%, #CDEFE2 0%, transparent 50%),
             linear-gradient(160deg, #F3EFFC 0%, #F7F5FA 45%, #EAF7F1 100%) fixed; }
         body.soft header { background: rgba(255,255,255,.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-        body.soft main { max-width: 900px; }
         body.soft h1 { text-shadow: 0 2px 0 rgba(255,255,255,.95), 0 6px 12px rgba(110,82,181,.14); }
         body.soft h1 em { color: #3FBF9C; }
         body.soft h2 { font-size: 1.3rem; margin: 2.25rem 0 0.9rem; color: #553BB0; }
