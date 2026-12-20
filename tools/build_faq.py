@@ -56,7 +56,7 @@ EXTRA_CSS = """
 
 def build():
     parts = ['        <h1>Frequently Asked Questions</h1>\n',
-             '        <p class="lead">Tap a question to see the answer.</p>\n']
+]
     for title, qs in GROUPS:
         parts.append(f'\n        <h2>{html.escape(title)}</h2>\n')
         for q, a in qs:
