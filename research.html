@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research Log | OptimizeHer</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --lavender: #7C6FD4;
+            --lavender-light: #B8B0E8;
+            --lavender-pale: #E8E5F8;
+            --mint: #4DD9A0;
+            --mint-light: #98E8C8;
+            --mint-pale: #D2F8EC;
+            --sage: #28C490;
+            --ink: #1A1A1A;
+            --ink-soft: #3D3D3D;
+            --ink-muted: #6B6B6B;
+            --cream: #FAFAF7;
+            --white: #FFFFFF;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ── NOISE TEXTURE OVERLAY ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.4;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.25rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(250, 250, 247, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(200, 168, 212, 0.2);
+        }
+
+        .nav-logo {
+            font-family: 'Fraunces', serif;
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: var(--ink);
+            letter-spacing: -0.02em;
+        }
+
+        .nav-logo span {
+            color: var(--sage);
+        }
+
+        .nav-pill {
+            background: var(--ink);
+            color: var(--cream);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.5rem 1.25rem;
+            border-radius: 100px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .nav-pill:hover {
+            background: var(--sage);
+            transform: translateY(-1px);
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 7rem 2.5rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text {}
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--lavender-pale);
+            border: 1px solid var(--lavender);
+            border-radius: 100px;
+            padding: 0.35rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #4A3DB8;
+            margin-bottom: 1.75rem;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--lavender);
+            border-radius: 50%;
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(0.8);
+            }
+        }
+
+        h1 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.8rem, 5vw, 4.2rem);
+            font-weight: 400;
+            line-height: 1.08;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+            margin-bottom: 1.5rem;
+            animation: fadeUp 0.6s 0.1s ease both;
+        }
+
+        h1 em {
+            font-style: italic;
+            color: var(--sage);
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--ink-soft);
+            max-width: 480px;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            animation: fadeUp 0.6s 0.2s ease both;
+        }
+
+        .hero-desc strong {
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeUp 0.6s 0.3s ease both;
+        }
+
+        .btn-primary {
+            background: var(--ink);
+            color: var(--cream);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 0.85rem 2rem;
+            border-radius: 100px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            background: var(--sage);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(122, 158, 114, 0.3);
+        }
+
+        .btn-secondary {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            color: var(--ink-muted);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: color 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            color: var(--ink);
+        }
+
+        /* ── PHONE MOCKUPS ── */
+        .hero-phones {
+            position: relative;
+            height: 580px;
+            animation: fadeUp 0.6s 0.15s ease both;
+        }
+
+        .phone-frame {
+            position: absolute;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            overflow: visible;
+            box-shadow: none;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.12));
+        }
+
+        
+
+        .phone-main {
+            width: 220px;
+            height: 460px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+        }
+
+        .phone-left {
+            width: 190px;
+            height: 400px;
+            top: 50%;
+            left: 2%;
+            transform: translateY(-50%) rotate(-4deg);
+            z-index: 2;
+            opacity: 1;
+        }
+
+        .phone-right {
+            width: 190px;
+            height: 400px;
+            top: 50%;
+            right: 2%;
+            transform: translateY(-50%) rotate(4deg);
+            z-index: 2;
+            opacity: 1;
+        }
+
+        .phone-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+
+        }
+
+        /* Decorative blobs */
+        /* ── PAGE-WIDE AMBIENT GRADIENT LAYER ── */
+        .page-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none;
+        }
+
+        /* Top-right: lavender */
+        .blob-1 {
+            width: 700px;
+            height: 700px;
+            background: var(--lavender-light);
+            opacity: 0.7;
+            top: -10vh;
+            right: -10vw;
+        }
+
+        /* Bottom-left: mint */
+        .blob-2 {
+            width: 600px;
+            height: 600px;
+            background: var(--mint-light);
+            opacity: 0.65;
+            bottom: -10vh;
+            left: -10vw;
+        }
+
+        /* Center: soft mint accent */
+        .blob-3 {
+            width: 400px;
+            height: 400px;
+            background: var(--mint);
+            opacity: 0.25;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Mid-left: lavender echo */
+        .blob-4 {
+            width: 450px;
+            height: 450px;
+            background: var(--lavender);
+            opacity: 0.2;
+            top: 30%;
+            left: -5vw;
+        }
+
+        /* Mid-right: mint echo */
+        .blob-5 {
+            width: 350px;
+            height: 350px;
+            background: var(--mint-light);
+            opacity: 0.35;
+            top: 60%;
+            right: -5vw;
+        }
+
+        /* ── MARQUEE STRIP ── */
+        .marquee-wrap {
+            background: var(--ink);
+            padding: 0.85rem 0;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 0;
+            animation: marquee 30s linear infinite;
+            width: max-content;
+        }
+
+        .marquee-track span {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-size: 0.95rem;
+            color: var(--cream);
+            padding: 0 2.5rem;
+            opacity: 0.85;
+            white-space: nowrap;
+        }
+
+        .marquee-track span.dot {
+            font-style: normal;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.6rem;
+            opacity: 0.4;
+            padding: 0;
+            align-self: center;
+        }
+
+        @keyframes marquee {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ── FEATURES SECTION ── */
+        .features {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--sage);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            font-weight: 400;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            max-width: 600px;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--sage);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            border: 1px solid rgba(200, 168, 212, 0.2);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--lavender), var(--mint));
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--lavender-pale);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .feature-card h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.15rem;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.6rem;
+            color: var(--ink);
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            line-height: 1.65;
+            color: var(--ink-muted);
+            font-weight: 300;
+        }
+
+        /* ── QUOTE SECTION ── */
+        .quote-section {
+            background: linear-gradient(135deg, var(--lavender-pale) 0%, var(--mint-pale) 100%);
+            padding: 5rem 2.5rem;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .quote-section::before {
+            content: none;
+        }
+
+        .quote-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-inner blockquote {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+            font-weight: 300;
+            font-style: italic;
+            line-height: 1.5;
+            color: var(--ink-soft);
+            margin-bottom: 1.5rem;
+        }
+
+        .quote-inner blockquote strong {
+            font-style: normal;
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .quote-source {
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        /* ── HOW IT WORKS ── */
+        .how-it-works {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3.5rem;
+            position: relative;
+        }
+
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 28px;
+            left: 15%;
+            right: 15%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--lavender), var(--mint), transparent);
+        }
+
+        .step {
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        .step-num {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 2px solid var(--lavender);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fraunces', serif;
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--sage);
+            margin: 0 auto 1.5rem;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 0 0 6px var(--cream);
+        }
+
+        .step h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.1rem;
+            font-weight: 400;
+            margin-bottom: 0.6rem;
+            color: var(--ink);
+        }
+
+        .step p {
+            font-size: 0.88rem;
+            line-height: 1.65;
+            color: var(--ink-muted);
+            font-weight: 300;
+        }
+
+        /* ── CTA ── */
+        .cta-section {
+            max-width: 1200px;
+            margin: 0 auto 6rem;
+            padding: 0 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-card {
+            background: var(--ink);
+            border-radius: 2.5rem;
+            padding: 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--lavender) 0%, transparent 60%);
+            opacity: 0.12;
+        }
+
+        .cta-card::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--mint) 0%, transparent 60%);
+            opacity: 0.1;
+        }
+
+        .cta-card h2 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.8rem, 3vw, 2.8rem);
+            font-weight: 400;
+            color: var(--cream);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-card h2 em {
+            font-style: italic;
+            color: var(--lavender-light);
+        }
+
+        .cta-card p {
+            font-size: 1rem;
+            color: rgba(250, 250, 247, 0.65);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        .email-form {
+            display: flex;
+            gap: 0.75rem;
+            max-width: 440px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .email-form input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 100px;
+            padding: 0.85rem 1.5rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            color: var(--cream);
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .email-form input::placeholder {
+            color: rgba(250, 250, 247, 0.4);
+        }
+
+        .email-form input:focus {
+            border-color: var(--lavender);
+        }
+
+        .email-form button {
+            background: var(--cream);
+            color: var(--ink);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 500;
+            padding: 0.85rem 1.5rem;
+            border-radius: 100px;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .email-form button:hover {
+            background: var(--mint-light);
+            transform: translateY(-1px);
+        }
+
+        /* ── SCIENCE GRID ── */
+        .science-grid { grid-template-columns: repeat(4, 1fr); }
+        @media (max-width: 1000px) { .science-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { .science-grid { grid-template-columns: 1fr; } }
+
+        /* ── DISCLAIMER ── */
+        .disclaimer {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2.5rem 4rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .disclaimer p {
+            font-size: 0.78rem;
+            line-height: 1.6;
+            color: var(--ink-muted);
+            font-weight: 300;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            border-top: 1px solid rgba(200, 168, 212, 0.2);
+            padding: 2rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        footer .logo {
+            font-family: 'Fraunces', serif;
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--ink);
+        }
+
+        footer .logo span {
+            color: var(--sage);
+        }
+
+        footer p {
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+            font-weight: 300;
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 6rem;
+                text-align: center;
+            }
+
+            .hero-desc {
+                margin: 0 auto 2rem;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .hero-phones {
+                height: 360px;
+                order: -1;
+            }
+
+            .phone-left,
+            .phone-right {
+                display: none;
+            }
+
+            .phone-main {
+                width: 180px;
+                height: 380px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .steps::before {
+                display: none;
+            }
+
+            .email-form {
+                flex-direction: column;
+            }
+
+            .cta-card {
+                padding: 2.5rem 1.5rem;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+        }
+
+        /* ════════════════════════════════════════════════
+           IRIDESCENT LAYER (Dec 2026)
+           Subtle, mostly still. Delete this whole block
+           to return to the previous look.
+           ════════════════════════════════════════════════ */
+        :root {
+            --mint-sherbet: #BDEFD9;
+            --seafoam: #86D9BC;
+            --lilac: #D3BDF5;
+            --amethyst: #A57CEB;
+            --amethyst-deep: #6E52B5;
+            --holo: linear-gradient(120deg, #9FE7CB 0%, #C3B5F7 28%, #F2C8EC 48%, #B7A2F2 66%, #8EDDC4 100%);
+            --pearl: linear-gradient(145deg, #FFFFFF 0%, #F1ECFF 35%, #E2F8EF 70%, #FFFFFF 100%);
+            --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(165, 124, 235, 0.12);
+            --depth: 0 1px 2px rgba(80, 60, 140, 0.06), 0 10px 24px -6px rgba(110, 82, 181, 0.16), 0 28px 56px -18px rgba(77, 180, 150, 0.22);
+        }
+
+        /* Background: slightly richer sherbet wash */
+        .blob-1 { background: var(--lilac); opacity: 0.75; }
+        .blob-2 { background: var(--mint-sherbet); opacity: 0.8; }
+        .blob-4 { background: var(--amethyst); opacity: 0.16; }
+
+        /* Holographic logo */
+        .nav-logo > span {
+            background: linear-gradient(110deg, #28C490 0%, #4DD9A0 35%, #8F7BE0 70%, #A57CEB 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        nav {
+            background: rgba(252, 250, 255, 0.72);
+            border-bottom: 1px solid transparent;
+            border-image: var(--holo) 1;
+        }
+
+        /* Coming Soon pill: pearl fill + holographic rim */
+        .hero-eyebrow {
+            background: var(--pearl) padding-box, var(--holo) border-box;
+            border: 1.5px solid transparent;
+            color: var(--amethyst-deep);
+            box-shadow: var(--glass-edge), 0 6px 16px -6px rgba(110, 82, 181, 0.35);
+        }
+
+        .hero-eyebrow::before {
+            background: var(--holo);
+            box-shadow: 0 0 6px rgba(165, 124, 235, 0.7);
+        }
+
+        /* Headline: chrome-iridescent italic line */
+        h1 em,
+        h1 em[style] {
+            color: #1A1A1A !important;
+            text-shadow: 0 2px 0 rgba(255, 255, 255, 0.95), 0 6px 12px rgba(110, 82, 181, 0.18);
+            padding-right: 0.08em;
+        }
+
+
+        .section-label {
+            background: linear-gradient(90deg, #28C490, #A57CEB);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        /* Primary button: glossy ink with a holographic rim */
+        .btn-primary {
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 48%) padding-box,
+                linear-gradient(180deg, #2A2438, #141218) padding-box,
+                var(--holo) border-box;
+            border: 1.5px solid transparent;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 10px 22px -8px rgba(110, 82, 181, 0.55);
+        }
+
+        .btn-primary:hover {
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 50%) padding-box,
+                linear-gradient(120deg, #6E52B5, #A57CEB 55%, #4DBF9A) padding-box,
+                var(--holo) border-box;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 14px 28px -8px rgba(110, 82, 181, 0.55);
+        }
+
+        /* Phones: real depth under the stack */
+        .phone-frame {
+            filter: drop-shadow(0 2px 2px rgba(60, 40, 110, 0.08)) drop-shadow(0 22px 30px rgba(110, 82, 181, 0.22)) drop-shadow(0 40px 50px rgba(63, 185, 142, 0.14));
+        }
+
+        .hero-phones::after {
+            content: '';
+            position: absolute;
+            left: 15%;
+            right: 15%;
+            bottom: 2%;
+            height: 50px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(110, 82, 181, 0.28) 0%, rgba(77, 217, 160, 0.12) 45%, transparent 72%);
+            filter: blur(6px);
+            z-index: 0;
+        }
+
+        /* Marquee: holographic edges + shimmer-tinted words */
+        .marquee-wrap {
+            background: linear-gradient(180deg, #1D1A26, #121016);
+            border-top: 1.5px solid transparent;
+            border-bottom: 1.5px solid transparent;
+            border-image: var(--holo) 1;
+        }
+
+        .marquee-track span:not(.dot) {
+            background: linear-gradient(90deg, #E9E3FF, #C8F3E2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .marquee-track span.dot {
+            color: #B9A6F3;
+            opacity: 0.8;
+        }
+
+        /* Did You Know: frosted glass with an amethyst offset */
+        .did-you-know {
+            background:
+                linear-gradient(160deg, rgba(255, 255, 255, 0.78), rgba(240, 234, 255, 0.62)) padding-box,
+                var(--holo) border-box !important;
+            border: 1.5px solid transparent;
+            box-shadow: var(--glass-edge), -5px 5px 0 #6E52B5, var(--depth) !important;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 16px !important;
+        }
+
+        /* Feature cards: glass tiles that sit off the page */
+        .feature-card {
+            background:
+                linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(247, 244, 255, 0.7)) padding-box,
+                linear-gradient(150deg, rgba(255, 255, 255, 0.9), rgba(195, 181, 247, 0.6), rgba(143, 221, 196, 0.6)) border-box;
+            border: 1px solid transparent;
+            box-shadow: var(--glass-edge), var(--depth);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .feature-card::before,
+        .feature-card:hover::before {
+            display: none;
+        }
+
+        .feature-card:hover {
+            box-shadow: var(--glass-edge), 0 2px 4px rgba(80, 60, 140, 0.06), 0 18px 36px -8px rgba(110, 82, 181, 0.24), 0 36px 64px -20px rgba(77, 180, 150, 0.28);
+        }
+
+        /* Icon chips: pearly beads */
+        .feature-icon {
+            background:
+                radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.95) 0 12%, rgba(255, 255, 255, 0) 38%),
+                linear-gradient(140deg, #E7DCFF 0%, #CDB8F6 45%, #BDEFD9 100%);
+            color: var(--amethyst-deep);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 0.95rem;
+            box-shadow: inset 0 -3px 6px rgba(110, 82, 181, 0.2), inset 0 2px 3px rgba(255, 255, 255, 0.9), 0 6px 12px -4px rgba(110, 82, 181, 0.35);
+        }
+
+        /* Quote band: iridescent satin */
+        .quote-section {
+            background:
+                radial-gradient(ellipse at 15% 0%, rgba(255, 255, 255, 0.7), transparent 55%),
+                radial-gradient(ellipse at 85% 100%, rgba(255, 255, 255, 0.5), transparent 50%),
+                linear-gradient(115deg, #DCCFFB 0%, #EAD3F2 30%, #D8F3E8 62%, #C9B8F5 100%);
+            border-top: 1px solid rgba(255, 255, 255, 0.9);
+            border-bottom: 1px solid rgba(165, 124, 235, 0.25);
+        }
+
+        /* Step numbers: glossy pearls */
+        .steps::before {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #A57CEB, #F2C8EC, #7FD8BE, transparent);
+        }
+
+        .step-num {
+            background:
+                radial-gradient(circle at 32% 24%, #FFFFFF 0 14%, rgba(255, 255, 255, 0) 40%),
+                linear-gradient(150deg, #F4EFFF 0%, #DCCDFB 45%, #C9F0E0 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            color: var(--amethyst-deep);
+            box-shadow: 0 0 0 6px rgba(250, 250, 247, 0.6), inset 0 -4px 8px rgba(110, 82, 181, 0.22), 0 10px 20px -6px rgba(110, 82, 181, 0.4);
+        }
+
+        /* CTA: deep amethyst night with glowing orbs */
+        .cta-card {
+            background:
+                linear-gradient(160deg, #241D36 0%, #15121C 60%, #10231E 100%) padding-box,
+                var(--holo) border-box;
+            border: 1.5px solid transparent;
+            box-shadow: 0 30px 60px -24px rgba(110, 82, 181, 0.55), 0 12px 30px -12px rgba(40, 160, 130, 0.3);
+        }
+
+        .cta-card::before { opacity: 0.35; background: radial-gradient(circle, #A57CEB 0%, transparent 60%); }
+        .cta-card::after { opacity: 0.25; background: radial-gradient(circle, #4DD9A0 0%, transparent 60%); }
+
+        footer {
+            border-top: 1px solid transparent;
+            border-image: var(--holo) 1;
+        }
+
+
+        /* White lift shadow on dark headings */
+        h1,
+        .section-title,
+        .feature-card h3,
+        .step h3,
+        .quote-inner blockquote,
+        .quote-inner blockquote strong {
+            text-shadow: 0 2px 0 rgba(255, 255, 255, 0.95), 0 6px 12px rgba(110, 82, 181, 0.16);
+        }
+
+        .hero-desc,
+        .did-you-know li,
+        .feature-card p,
+        .step p {
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+        }
+
+
+        /* ── DEPTH PASS ── */
+
+        /* Pearl background across the whole page */
+        body { background: #F4F1FB; }
+
+        .page-bg {
+            background:
+                linear-gradient(118deg, transparent 18%, rgba(255, 255, 255, 0.75) 26%, transparent 36%),
+                linear-gradient(118deg, transparent 58%, rgba(255, 255, 255, 0.55) 66%, transparent 76%),
+                radial-gradient(ellipse at 80% 10%, #E4D6FB 0%, transparent 55%),
+                radial-gradient(ellipse at 10% 90%, #CDEFE2 0%, transparent 55%),
+                radial-gradient(ellipse at 60% 60%, #F6E3F3 0%, transparent 50%),
+                linear-gradient(160deg, #EFE9FC 0%, #F7EEF8 35%, #E6F6EF 70%, #E9E2FA 100%);
+        }
+
+        .step-num { box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.55), inset 0 -4px 8px rgba(110, 82, 181, 0.22), 0 10px 20px -6px rgba(110, 82, 181, 0.4); }
+
+        /* Raised glass sections */
+        .features,
+        .how-it-works {
+            width: calc(100% - 2.5rem);
+            margin: 3rem auto;
+            border-radius: 2rem;
+            background:
+                linear-gradient(165deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.5) 100%) padding-box,
+                linear-gradient(150deg, #FFFFFF 0%, rgba(195, 181, 247, 0.8) 45%, rgba(143, 221, 196, 0.8) 100%) border-box;
+            border: 1.5px solid transparent;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow:
+                inset 0 2px 0 rgba(255, 255, 255, 1),
+                0 3px 6px rgba(80, 60, 140, 0.06),
+                0 30px 60px -20px rgba(110, 82, 181, 0.28),
+                0 70px 110px -40px rgba(63, 185, 142, 0.25);
+        }
+
+        @media (max-width: 768px) {
+            .features, .how-it-works { width: calc(100% - 1.25rem); border-radius: 1.5rem; padding-left: 1.25rem; padding-right: 1.25rem; }
+        }
+
+
+        /* ── DID YOU KNOW: stat tiles ── */
+        .dyk { margin-top: 1rem; }
+
+        .dyk-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #28C490;
+            margin-bottom: 1.25rem;
+            text-shadow: 0 2px 0 rgba(255, 255, 255, 0.95);
+        }
+
+        .dyk-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
+        .dyk-card {
+            border-radius: 1.5rem;
+            padding: 1.75rem 1.5rem;
+            background:
+                linear-gradient(160deg, rgba(255, 255, 255, 0.88), rgba(244, 238, 255, 0.72)) padding-box,
+                linear-gradient(150deg, rgba(255, 255, 255, 0.95), rgba(195, 181, 247, 0.7), rgba(143, 221, 196, 0.7)) border-box;
+            border: 1px solid transparent;
+            box-shadow: var(--glass-edge), var(--depth);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .dyk-stat {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.6rem, 4.5vw, 3.6rem);
+            font-weight: 500;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #4B3699 0%, #7C5BD6 45%, #B99BF2 75%, #6E52B5 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.95)) drop-shadow(0 6px 10px rgba(110, 82, 181, 0.2));
+        }
+
+        .dyk-text {
+            font-size: 0.92rem;
+            line-height: 1.65;
+            color: #3a3a3a;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+        }
+
+        .dyk-text a {
+            color: #7C6FD4;
+            text-decoration: underline;
+            font-size: 0.82rem;
+        }
+
+        @media (max-width: 900px) {
+            .dyk-grid { grid-template-columns: minmax(0, 1fr); }
+        }
+
+
+        .dyk-stat { margin-bottom: 0.6rem; }
+
+        .dyk-label {
+            font-family: 'Fraunces', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            line-height: 1.3;
+            color: #1A1A1A;
+            margin-bottom: 0.85rem;
+            text-shadow: 0 2px 0 rgba(255, 255, 255, 0.95), 0 6px 12px rgba(110, 82, 181, 0.14);
+        }
+
+
+        /* ── QUOTE: bigger statement band ── */
+        .quote-section { padding: 8rem 2.5rem; }
+
+        .quote-inner { max-width: 980px; }
+
+        .quote-inner blockquote {
+            font-size: clamp(1.9rem, 4vw, 3.1rem);
+            line-height: 1.3;
+            margin-bottom: 2rem;
+            color: #2B2B2B;
+        }
+
+        .quote-inner blockquote strong {
+            font-weight: 600;
+            background: linear-gradient(135deg, #4B3699 0%, #7C5BD6 45%, #B99BF2 75%, #6E52B5 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: none;
+            filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.95)) drop-shadow(0 6px 10px rgba(110, 82, 181, 0.2));
+        }
+
+        .quote-source { font-size: 0.85rem; }
+
+        @media (max-width: 768px) {
+            .quote-section { padding: 5rem 1.5rem; }
+        }
+
+
+        /* ── QUOTE v2: bold statement on holographic satin ── */
+        .quote-section {
+            padding: 9rem 2.5rem;
+            background:
+                linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.55) 30%, transparent 42%),
+                linear-gradient(115deg, transparent 60%, rgba(255, 255, 255, 0.4) 68%, transparent 78%),
+                radial-gradient(ellipse at 10% 20%, #C9A6F5 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 80%, #7FD8BE 0%, transparent 50%),
+                radial-gradient(ellipse at 55% 50%, #F2C8EC 0%, transparent 55%),
+                linear-gradient(120deg, #B996F0 0%, #E3C4F2 35%, #BFEBDD 65%, #A98BEB 100%);
+            border-top: 2px solid rgba(255, 255, 255, 0.9);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.9);
+            box-shadow: inset 0 30px 60px -30px rgba(255, 255, 255, 0.7), inset 0 -40px 60px -30px rgba(75, 54, 153, 0.25);
+        }
+
+        .quote-inner blockquote {
+            font-family: 'DM Sans', sans-serif;
+            font-style: normal;
+            font-weight: 700;
+            font-size: clamp(2rem, 4.4vw, 3.4rem);
+            line-height: 1.18;
+            letter-spacing: -0.025em;
+            color: #1A1A1A;
+            text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9), 0 10px 24px rgba(75, 54, 153, 0.25);
+        }
+
+        .quote-inner blockquote strong {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-weight: 600;
+            background: linear-gradient(135deg, #2E1D73 0%, #5A3CB8 50%, #3A2590 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.95)) drop-shadow(0 8px 14px rgba(46, 29, 115, 0.3));
+        }
+
+        .quote-source, .quote-source a { color: #2E1D73 !important; font-weight: 600; }
+
+        @media (max-width: 768px) {
+            .quote-section { padding: 5.5rem 1.5rem; }
+        }
+
+
+        .footer-right { text-align: right; }
+        .footer-note {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-size: 0.95rem !important;
+            color: var(--ink-soft) !important;
+            margin-bottom: 0.3rem;
+        }
+        @media (max-width: 768px) { .footer-right { text-align: center; } }
+
+
+
+        /* ════════════════════════════════════════════════
+           Y2K PALETTE (chrome, silver, moodboard sherbet)
+           Delete this block to return to the v2 foundation colors.
+           ════════════════════════════════════════════════ */
+        :root {
+            --mint: #7FE3BF;
+            --mint-light: #B8EED9;
+            --mint-pale: #E2F8EF;
+            --sage: #3FBF9C;
+            --lavender: #9B7FE6;
+            --lavender-light: #CDB8F6;
+            --silver: #C9CCD8;
+            /* chrome rim: silver with a soft iridescent tint */
+            --holo: linear-gradient(120deg, #FFFFFF 0%, #B9BDCB 14%, #F5F6FA 28%, #9298AA 42%, #E6DDFB 58%, #BFEEDD 74%, #A8ADBD 88%, #FFFFFF 100%);
+            --chrome-mint: linear-gradient(180deg, #4CC9A6 0%, #38B592 100%);
+            --chrome-lilac: linear-gradient(180deg, #7A5CD8 0%, #553BB0 100%);
+            --chrome-silver: linear-gradient(180deg, #5C6175 0%, #B9BECD 38%, #FFFFFF 50%, #A6ABBD 58%, #4E5366 100%);
+        }
+
+        /* Silver pearl background */
+        body { background: #EEEFF5; }
+
+        .page-bg {
+            background:
+                linear-gradient(118deg, transparent 16%, rgba(255, 255, 255, 0.55) 24%, rgba(214, 218, 230, 0.2) 28%, transparent 36%),
+                linear-gradient(118deg, transparent 56%, rgba(255, 255, 255, 0.45) 64%, rgba(206, 210, 224, 0.15) 68%, transparent 76%),
+                radial-gradient(ellipse at 82% 8%, #DCCDFA 0%, transparent 52%),
+                radial-gradient(ellipse at 8% 92%, #C8F0E2 0%, transparent 52%),
+                radial-gradient(ellipse at 55% 55%, #E4E6EE 0%, transparent 55%),
+                linear-gradient(160deg, #ECE7FA 0%, #F1F2F7 35%, #E3F5EE 68%, #E6E1F8 100%);
+        }
+
+        .blob-1 { background: #D7C3F7; opacity: 0.6; }
+        .blob-2 { background: #BDEFDC; opacity: 0.7; }
+        .blob-3 { background: #D5D8E4; opacity: 0.5; }
+        .blob-4 { background: #B59BEE; opacity: 0.14; }
+        .blob-5 { background: #CFEFE4; opacity: 0.4; }
+
+        /* Chrome mint on heading italics */
+        .section-title em {
+            background: var(--chrome-mint);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: none;
+            filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.95)) drop-shadow(0 4px 8px rgba(46, 158, 128, 0.22));
+            padding-right: 0.08em;
+        }
+
+        .dyk-title {
+            background: linear-gradient(180deg, #4CC7A3 0%, #2F9F82 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: none;
+            display: inline-block;
+            filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.95));
+        }
+
+        .section-label { background: linear-gradient(90deg, #3FBF9C, #8C7AD8 60%, #9298AA); -webkit-background-clip: text; background-clip: text; }
+
+        /* Chrome amethyst on big numbers and the quote stat */
+        .dyk-stat,
+        .quote-inner blockquote strong {
+            background: var(--chrome-lilac);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .feature-icon,
+        .step-num { color: #4E3AA8; }
+
+        .feature-icon {
+            background:
+                radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.95) 0 12%, rgba(255, 255, 255, 0) 38%),
+                linear-gradient(140deg, #F2F3F8 0%, #DCCDFB 40%, #C9CEDC 70%, #C8F0E2 100%);
+        }
+
+        .step-num {
+            background:
+                radial-gradient(circle at 32% 24%, #FFFFFF 0 14%, rgba(255, 255, 255, 0) 40%),
+                linear-gradient(150deg, #FFFFFF 0%, #D9DCE6 35%, #DCCDFB 65%, #C8F0E2 100%);
+            border: 2px solid transparent;
+            background-origin: border-box;
+        }
+
+        /* Chrome buttons */
+        .btn-primary {
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 48%) padding-box,
+                linear-gradient(180deg, #2C2A36, #121118) padding-box,
+                var(--holo) border-box;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary:hover {
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 50%) padding-box,
+                linear-gradient(120deg, #6E52B5, #9B7FE6 55%, #5FD1AE) padding-box,
+                var(--holo) border-box;
+        }
+
+        #contact-submit {
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 48%) padding-box,
+                linear-gradient(180deg, #2C2A36, #121118) padding-box,
+                var(--holo) border-box !important;
+            color: #FAFAF7 !important;
+            border: 2px solid transparent !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 10px 22px -8px rgba(110, 82, 181, 0.55);
+            transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        #contact-submit:not(:disabled):hover {
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 50%) padding-box,
+                linear-gradient(120deg, #6E52B5, #9B7FE6 55%, #5FD1AE) padding-box,
+                var(--holo) border-box !important;
+            transform: translateY(-2px);
+            opacity: 1 !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 14px 28px -8px rgba(110, 82, 181, 0.55);
+        }
+
+        .hero-eyebrow { color: #4E3AA8; }
+        .hero-eyebrow::before { background: var(--chrome-lilac); }
+
+        /* Quote band: add silver streaks */
+        .quote-section {
+            background:
+                linear-gradient(115deg, transparent 18%, rgba(255, 255, 255, 0.45) 27%, rgba(200, 204, 218, 0.15) 31%, transparent 40%),
+                linear-gradient(115deg, transparent 58%, rgba(255, 255, 255, 0.35) 66%, rgba(200, 204, 218, 0.1) 70%, transparent 78%),
+                radial-gradient(ellipse at 10% 20%, #C2A3F4 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 80%, #8EE0C4 0%, transparent 50%),
+                radial-gradient(ellipse at 55% 50%, #E6E8F0 0%, transparent 55%),
+                linear-gradient(120deg, #B99AF0 0%, #DCD3F2 35%, #C6EEDF 65%, #AE95EC 100%);
+        }
+
+        .cta-card::after { background: radial-gradient(circle, #7FE3BF 0%, transparent 60%); }
+
+
+        .coming-soon-line {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            text-align: center;
+            color: var(--ink);
+            margin: -2.5rem auto 3.5rem;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 0 rgba(255, 255, 255, 0.95), 0 6px 12px rgba(110, 82, 181, 0.16);
+        }
+
+
+        /* ── QUOTE v3: floating glass card ── */
+        .quote-section {
+            background: none !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 1.25rem;
+        }
+
+        .quote-inner {
+            max-width: 1000px;
+            padding: 4.5rem 3.5rem;
+            border-radius: 2rem;
+            background:
+                linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(244, 240, 255, 0.72)) padding-box,
+                linear-gradient(120deg, #FFFFFF 0%, #B9BDCB 22%, #F5F6FA 42%, #E6DDFB 64%, #BFEEDD 84%, #FFFFFF 100%) border-box;
+            border: 2px solid transparent;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow:
+                inset 0 2px 0 rgba(255, 255, 255, 1),
+                0 3px 6px rgba(80, 60, 140, 0.06),
+                0 30px 60px -20px rgba(110, 82, 181, 0.35),
+                0 60px 100px -40px rgba(63, 185, 142, 0.25);
+        }
+
+        .quote-inner blockquote strong {
+            background: none;
+            color: #553BB0;
+            -webkit-text-fill-color: #553BB0;
+        }
+
+        @media (max-width: 768px) {
+            .quote-section { padding: 0 0.75rem; }
+            .quote-inner { padding: 3rem 1.5rem; border-radius: 1.5rem; }
+        }
+
+
+        /* ── QUOTE v4: dark amethyst card (matches contact box) ── */
+        .quote-inner {
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(160deg, #241D36 0%, #15121C 60%, #10231E 100%) padding-box,
+                var(--holo) border-box;
+            border: 1.5px solid transparent;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            box-shadow: 0 30px 60px -24px rgba(110, 82, 181, 0.55), 0 12px 30px -12px rgba(40, 160, 130, 0.3);
+        }
+
+        .quote-inner::before,
+        .quote-inner::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .quote-inner::before {
+            width: 520px; height: 520px; top: -55%; right: -15%;
+            background: radial-gradient(circle, rgba(165, 124, 235, 0.38) 0%, transparent 62%);
+        }
+
+        .quote-inner::after {
+            width: 440px; height: 440px; bottom: -50%; left: -10%;
+            background: radial-gradient(circle, rgba(127, 227, 191, 0.24) 0%, transparent 62%);
+        }
+
+        .quote-inner > * { position: relative; z-index: 1; }
+
+        .quote-inner blockquote {
+            color: #FAFAF7;
+            text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+        }
+
+        .quote-inner blockquote strong {
+            color: #D3BDF5;
+            -webkit-text-fill-color: #D3BDF5;
+            filter: drop-shadow(0 0 14px rgba(165, 124, 235, 0.45));
+        }
+
+        .quote-source, .quote-source a { color: rgba(250, 250, 247, 0.7) !important; }
+
+
+        nav {
+            border-image: none;
+            border-bottom: 1.5px solid #1A1A1A;
+        }
+
+
+        /* ── NAV LINKS ── */
+        .nav-home { text-decoration: none; }
+        .nav-links { display: flex; gap: 1.75rem; align-items: center; }
+        .nav-links a {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--ink);
+            text-decoration: none;
+            padding: 0.4rem 0;
+            border-bottom: 1.5px solid transparent;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+        .nav-links a:hover,
+        .nav-links a[aria-current="page"] { border-bottom-color: #7C6FD4; color: #553BB0; }
+        @media (max-width: 600px) {
+            nav { padding: 1rem 1.25rem; }
+            .nav-links a { font-size: 0.88rem; }
+        }
+
+    </style>
+
+    <style>
+        .rs-hero { max-width: 1200px; margin: 0 auto; padding: 9rem 2.5rem 1rem; position: relative; z-index: 1; }
+        .rs-hero h1 { max-width: 820px; }
+        .rs-hero .hero-desc { max-width: 680px; margin-bottom: 1.5rem; }
+        .rs-banner { display: inline-flex; gap: 0.6rem; align-items: flex-start; max-width: 720px; padding: 1rem 1.25rem; border-radius: 1rem;
+            background: linear-gradient(160deg, #241D36, #15121C) padding-box, var(--holo) border-box; border: 1.5px solid transparent; color: #FAFAF7; font-size: 0.95rem; line-height: 1.6; }
+        .rs-banner strong { color: #D3BDF5; }
+        .rs-stats { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+        .rs-stat { padding: 0.6rem 1rem; border-radius: 100px; background: rgba(255,255,255,.75); border: 1px solid rgba(165,124,235,.3); font-size: 0.88rem; color: #3a3a3a; }
+        .rs-stat b { color: #553BB0; font-family: 'Fraunces', serif; font-size: 1.1rem; margin-right: 0.25rem; }
+        .rs-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.75rem; }
+        .rs-filters button { font: 500 0.88rem 'DM Sans', sans-serif; padding: 0.55rem 1rem; min-height: 40px; border-radius: 100px; cursor: pointer;
+            background: rgba(255,255,255,.85); color: #2B2B2B; border: 1px solid rgba(165,124,235,.35); }
+        .rs-filters button[aria-pressed="true"] { background: #1A1A1A; color: #FAFAF7; border-color: #1A1A1A; }
+        .rs-list { display: grid; gap: 1rem; }
+        .rs-item h3 { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 500; line-height: 1.35; color: var(--ink); margin: 0.6rem 0 0.5rem; }
+        .rs-item p { font-size: 0.94rem; line-height: 1.7; color: #3a3a3a; }
+        .rs-meta { font-size: 0.82rem; color: var(--ink-muted); margin-top: 0.75rem; }
+        .rs-meta a { color: #7C6FD4; }
+        .rs-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .rs-tag { font-size: 0.75rem; font-weight: 500; padding: 0.25rem 0.65rem; border-radius: 100px; background: #EDE7FB; color: #4E3AA8; }
+        .rs-tag.mint { background: #DDF5EC; color: #1E6E57; }
+        .rs-tag.gray { background: #ECECF0; color: #50505A; }
+        .rs-tag.marker { background: #1A1A1A; color: #FAFAF7; }
+        @media (max-width: 900px) { .rs-hero { padding-top: 7.5rem; } }
+    </style>
+</head>
+
+<body>
+
+    <!-- AMBIENT BACKGROUND GRADIENT -->
+    <div class="page-bg" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+        <div class="blob blob-5"></div>
+    </div>
+
+    <!-- NAV -->
+    <nav>
+        <a href="index.html" class="nav-home" aria-label="OptimizeHer home">
+        <div class="nav-logo"
+            style="display:flex;align-items:center;font-family:'Fraunces',serif;font-size:1.4rem;font-weight:400;letter-spacing:-0.03em;line-height:1;">
+            <span style="position:relative;display:inline-block;line-height:1;">
+                <span class="lg-o" style="display:block;line-height:1;color:#28C490;">O</span>
+                <svg style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;"
+                    viewBox="0 0 60 70" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="15" y1="50%" x2="47" y2="50%" stroke="#4DD9A0" stroke-width="4" stroke-linecap="round" />
+                    <circle cx="34" cy="50%" r="6" fill="#28C490" />
+                </svg>
+            </span>
+            <span class="lg-m" style="color:#28C490;">ptimize</span><span class="lg-h" style="color:#7C6FD4;">Her</span>
+        </div>
+        </a>
+        <div class="nav-links">
+            <a href="research.html" aria-current="page">Research</a>
+            <a href="standards.html">Our Standards</a>
+        </div>
+    </nav>
+
+    <!-- RESEARCH INTRO -->
+    <section class="rs-hero">
+        <div class="hero-eyebrow">Research in Progress</div>
+        <h1>Our research log, <em>open for anyone to check.</em></h1>
+        <p class="hero-desc">Every month, our research process checks credible international sources for new evidence on lab ranges and logs what it finds here, following <a href="standards.html" style="color:#553BB0;">our standards</a>. Each finding links to its full-text source.</p>
+        <div class="rs-banner"><span aria-hidden="true">◆</span><span><strong>Research in progress, not yet medically reviewed.</strong> These findings have not yet been reviewed by a medical professional, and they are not medical advice. They are shared so you can see the work behind OptimizeHer as it happens.</span></div>
+        <div class="rs-stats">
+            <span class="rs-stat"><b>24</b>full-text findings</span>
+            <span class="rs-stat"><b>8</b>linked to health outcomes</span>
+            <span class="rs-stat"><b>9</b>with results for women</span>
+            <span class="rs-stat"><b>December 2026</b>last updated</span>
+        </div>
+    </section>
+
+    <!-- LOG -->
+    <section class="features">
+        <p class="section-label">The Log</p>
+        <h2 class="section-title">Every finding, <em>with its source.</em></h2>
+        <div class="rs-filters" role="group" aria-label="Filter by marker">
+                <button type="button" data-filter="all" aria-pressed="true">All (24)</button>
+                <button type="button" data-filter="TSH" aria-pressed="false">TSH (2)</button>
+                <button type="button" data-filter="Ferritin" aria-pressed="false">Ferritin (1)</button>
+                <button type="button" data-filter="Vitamin B12" aria-pressed="false">Vitamin B12 (1)</button>
+                <button type="button" data-filter="HDL" aria-pressed="false">HDL (2)</button>
+                <button type="button" data-filter="Triglycerides" aria-pressed="false">Triglycerides (2)</button>
+                <button type="button" data-filter="Total Cholesterol" aria-pressed="false">Total Cholesterol (1)</button>
+                <button type="button" data-filter="Fasting Glucose" aria-pressed="false">Fasting Glucose (1)</button>
+                <button type="button" data-filter="HbA1c" aria-pressed="false">HbA1c (9)</button>
+                <button type="button" data-filter="hsCRP" aria-pressed="false">hsCRP (1)</button>
+                <button type="button" data-filter="Vitamin D" aria-pressed="false">Vitamin D (4)</button>
+        </div>
+        <div class="rs-list">
+            <article class="dyk-card rs-item" data-marker="TSH">
+                <div class="rs-tags"><span class="rs-tag marker">TSH</span><span class="rs-tag">Reference interval</span><span class="rs-tag mint">Results for women</span></div>
+                <h3>TSH: mild thyroid changes and heart risk factors, with results for women (69,006 adults)</h3>
+                <p>This study pooled data from 69,006 adults (55% women) to compare blood pressure, cholesterol, and inflammation across standard TSH (thyroid-stimulating hormone) categories, with results split by sex and age. In women, a mildly overactive thyroid went with slightly lower blood pressure and LDL, and a more clearly underactive thyroid with slightly higher blood pressure. The authors say these small differences don&#x27;t explain the higher heart risk seen with thyroid problems.</p>
+                <p class="rs-meta">The Journal of Clinical Endocrinology &amp; Metabolism, 2024 · Meta-analysis · International: 16 cohorts · Population: All or mixed · <a href="https://iris.unimore.it/retrieve/d5ee1ca1-3f7f-421c-8b68-b1b1f7a0dc22/dgae860.pdf" target="_blank" rel="noopener">Read the source</a></p>
+            </article>
+            <article class="dyk-card rs-item" data-marker="TSH">
+                <div class="rs-tags"><span class="rs-tag marker">TSH</span><span class="rs-tag">Outcome-based</span><span class="rs-tag mint">Linked to health outcomes</span></div>
+                <h3>TSH: lowest risk of heart disease and death at about 1.9 to 2.9 mIU/L (134,346 adults)</h3>
+                <p>This meta-analysis (a study that combines results from many studies) pooled data from 134,346 adults (about half women) in 26 long-term studies. Risk of heart disease and death was lowest when TSH (thyroid-stimulating hormone) was about 1.9 to 2.9 mIU/L. People with TSH at the low end of normal had a slightly higher risk of death (about 9% more).</p>
+                <p class="rs-meta">The Lancet Diabetes &amp; Endocrinology, 2023 · Meta-analysis · International: 26 cohorts · Population: All or mixed · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10866328/" target="_blank" rel="noopener">Read the source</a></p>
+            </article>
+            <article class="dyk-card rs-item" data-marker="Ferritin">
+                <div class="rs-tags"><span class="rs-tag marker">Ferritin</span><span class="rs-tag">Gray zone</span><span class="rs-tag mint">Results for women</span></div>
+                <h3>Ferritin: iron runs short at about 22 to 25 µg/L in women, above the WHO cut-off of 15 (CDC)</h3>
+                <p>CDC researchers studied 4,639 healthy women who were not pregnant. They looked for the ferritin (the body&#x27;s stored iron) level where the body starts running short of iron for making red blood cells. That point was about 22.5 to 24.8 µg/L, well above the World Health Organization&#x27;s cut-off of under 15 µg/L. The authors conclude the WHO cut-off catches iron deficiency at a later, more severe stage.</p>
+                <p class="rs-meta">The Journal of Nutrition, 2023 · Cross-sectional · United States · Population: All or mixed · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10472073" target="_blank" rel="noopener">Read the source</a></p>
+            </article>
+            <article class="dyk-card rs-item" data-marker="Vitamin B12">
+                <div class="rs-tags"><span class="rs-tag marker">Vitamin B12</span><span class="rs-tag">Gray zone</span></div>
+                <h3>Vitamin B12: UK guideline names 180 to 350 ng/L as a &quot;possible deficiency&quot; zone (NICE)</h3>
+                <p>The UK&#x27;s national health guideline body (NICE) sorts B12 results for adults into three bands. Under 180 ng/L means deficiency is confirmed, 180 to 350 ng/L means deficiency is possible but not certain, and above 350 ng/L means deficiency is unlikely. For people with symptoms in the middle zone, it suggests a follow-up test (MMA, methylmalonic acid). It also notes the birth control pill can lower B12 test results without a true deficiency.</p>
+                <p class="rs-meta">National Institute for Health and Care Excellence (NICE), 2024 · Clinical guideline · United Kingdom · Population: All or mixed · <a href="https://www.nice.org.uk/guidance/NG239/chapter/Recommendations" target="_blank" rel="noopener">Read the source</a></p>
+            </article>
+            <article class="dyk-card rs-item" data-marker="HDL">
+                <div class="rs-tags"><span class="rs-tag marker">HDL</span><span class="rs-tag">Outcome-based</span><span class="rs-tag mint">Linked to health outcomes</span><span class="rs-tag mint">Results for women</span></div>
+                <h3>HDL: in women, levels under 50 mg/dL linked to higher risk of death (Korea)</h3>
+                <p>This study followed 114,595 Korean adults without diabetes (about two-thirds women) and used separate HDL (&quot;good&quot; cholesterol) cut-offs for women and men. In women, HDL under 50 mg/dL was linked to about 1.3 times the risk of death. Risk in women went down as HDL rose to about 64.7 mg/dL, then stayed about the same. Very high HDL raised risk only in men.</p>
+                <p class="rs-meta">Frontiers in Medicine, 2025 · Cohort study · South Korea · Population: East Asian · <a href="https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2025.1534524/pdf" target="_blank" rel="noopener">Read the source</a></p>
+            </article>
+            <article class="dyk-card rs-item" data-marker="HDL">
+                <div class="rs-tags"><span class="rs-tag marker">HDL</span><span class="rs-tag">Outcome-based</span><span class="rs-tag mint">Linked to health outcomes</span><span class="rs-tag mint">Results for women</span></div>
+                <h3>HDL: very high levels (over 80 mg/dL) linked to higher risk of death in older men, not women</h3>
+                <p>Two large studies of healthy older adults (18,668 in Australia and the US, and 62,849 in the UK; just over half women) looked at HDL (&quot;good&quot; cholesterol) by sex. In men, HDL above 80 mg/dL was linked to a higher risk of death (about 1.4 to 1.6 times). No such link was found in women overall.</p>
+                <p class="rs-meta">GeroScience, 2023 · Cohort study · Australia, USA, United Kingdom · Population: White or European · <a href="https://link.springer.com/article/10.1007/s11357-023-00904-4" target="_blank" rel="noopener">Read the source</a></p>
+            </article>
+            <article class="dyk-card rs-item" data-marker="Triglycerides">
+                <div class="rs-tags"><span class="rs-tag marker">Triglycerides</span><span class="rs-tag">Outcome-based</span><span class="rs-tag mint">Linked to health outcomes</span><span class="rs-tag mint">Results for women</span></div>
+                <h3>Triglycerides: in women after a heart attack, 2.2 mmol/L or higher linked to about 3.9 times the risk of death (China)</h3>
+                <p>This study looked back at 850 heart attack patients in China (412 women) over about 2.6 years. In women, triglycerides of 2.2 mmol/L (about 195 mg/dL) or higher at hospital admission were linked to about 3.9 times the risk of death, plus more heart failure and heart events. In men, the link was weaker and mostly not statistically meaningful.</p>
+                <p class="rs-meta">Frontiers in Nutrition, 2025 · Cohort study · China · Population: East Asian · <a href="https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2025.1695088/full" target="_blank" rel="noopener">Read the source</a></p>
+            </article>
+            <article class="dyk-card rs-item" data-marker="Triglycerides">
+                <div class="rs-tags"><span class="rs-tag marker">Triglycerides</span><span class="rs-tag">Outcome-based</span><span class="rs-tag mint">Linked to health outcomes</span></div>
+                <h3>Triglycerides: heart risk starts rising at 89 mg/dL, below the standard 150 cut-off (Italy)</h3>
+                <p>This study followed 14,189 Italian adults (7,912 women) for about 11 years. The triglyceride level that best predicted heart attacks, strokes, and heart disease deaths was 89 mg/dL. Risk went up with triglycerides even well below the standard 150 mg/dL cut-off, in both women and men.</p>
+                <p class="rs-meta">Journal of the American Heart Association, 2024 · Cohort study · Italy · Population: White or European · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11056112" target="_blank" rel="noopener">Read the source</a></p>
+            </article>
+            <article class="dyk-card rs-item" data-marker="Total Cholesterol">
+                <div class="rs-tags"><span class="rs-tag marker">Total Cholesterol</span><span class="rs-tag">Outcome-based</span><span class="rs-tag mint">Linked to health outcomes</span><span class="rs-tag mint">Results for women</span><span class="rs-tag gray">Older and awaiting confirmation</span></div>
+                <h3>Total Cholesterol: lowest risk of death at 210 to 249 mg/dL, lower for younger women (12.8 million Koreans)</h3>
+                <p>This national Korean study followed 12.8 million adults for about 10.5 years. Both very low and very high total cholesterol were linked to a higher risk of death. Risk was lowest at about 210 to 249 mg/dL overall, but lower for younger women: 160 to 199 mg/dL at ages 18 to 34 and 180 to 219 mg/dL at ages 35 to 44.</p>
+                <p class="rs-meta">Scientific Reports, 2019 · Cohort study · South Korea · Population: East Asian · <a href="https://link.springer.com/10.1038/s41598-018-38461-y" target="_blank" rel="noopener">Read the source</a></p>
+            </article>
+            <article class="dyk-card rs-item" data-marker="Fasting Glucose">
+                <div class="rs-tags"><span class="rs-tag marker">Fasting Glucose</span><span class="rs-tag">Guideline threshold</span></div>
+                <h3>Fasting Glucose: 2026 US diabetes and prediabetes cut-offs (ADA)</h3>
+                <p>The American Diabetes Association&#x27;s 2026 guideline keeps the standard fasting blood sugar cut-offs: 100 to 125 mg/dL for prediabetes and 126 mg/dL or higher for diabetes. Fasting means nothing to eat or drink except water for at least 8 hours. A diagnosis usually needs two abnormal results.</p>
+                <p class="rs-meta">Diabetes Care (American Diabetes Association), 2025 · Clinical guideline · United States · Population: All or mixed · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183" target="_blank" rel="noopener">Read the source</a></p>
+            </article>
+            <article class="dyk-card rs-item" data-marker="HbA1c">
+                <div class="rs-tags"><span class="rs-tag marker">HbA1c</span><span class="rs-tag">Guideline threshold</span></div>
+                <h3>HbA1c: 2026 US diabetes and prediabetes cut-offs, one range for everyone (ADA)</h3>
+                <p>The American Diabetes Association&#x27;s 2026 guideline uses one set of HbA1c (average blood sugar over about 3 months) cut-offs for all adults: 5.7 to 6.4% for prediabetes and 6.5% or higher for diabetes. It says blood sugar tests should be used instead of HbA1c during pregnancy and with anemia, some blood disorders, or the G6PD gene variant.</p>
+                <p class="rs-meta">Diabetes Care (American Diabetes Association), 2025 · Clinical guideline · United States · Population: All or mixed · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183" target="_blank" rel="noopener">Read the source</a></p>
+            </article>
+            <article class="dyk-card rs-item" data-marker="HbA1c">
+                <div class="rs-tags"><span class="rs-tag marker">HbA1c</span><span class="rs-tag">Guideline threshold</span></div>
+                <h3>HbA1c: about 0.3% higher in people of Black ancestry, plus a gene variant that lowers it (ADA 2026)</h3>
+                <p>The American Diabetes Association&#x27;s 2026 guideline notes that HbA1c (average blood sugar over about 3 months) runs about 0.3% higher in people of Black ancestry than in White or Hispanic people. It also notes a common gene variant (G6PD) that lowers HbA1c by about 0.7% in women who carry two copies. The guideline does not set separate cut-offs.</p>
+                <p class="rs-meta">Diabetes Care (American Diabetes Association), 2025 · Clinical guideline · United States · Population: Black or African ancestry · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183" target="_blank" rel="noopener">Read the source</a></p>
+            </article>
+            <article class="dyk-card rs-item" data-marker="HbA1c">
+                <div class="rs-tags"><span class="rs-tag marker">HbA1c</span><span class="rs-tag">Reference interval</span><span class="rs-tag gray">Older and awaiting confirmation</span></div>
+                <h3>HbA1c: slightly higher in Hispanic and Latina adults without diabetes than in White adults (US)</h3>
+                <p>This US study compared 13,083 Hispanic and Latino adults without diabetes with 2,242 White adults from a national health survey. At the same blood sugar level, HbA1c (average blood sugar over about 3 months) was slightly higher in Hispanic and Latino groups: averages were 5.42% in Cuban and 5.43% in South American adults. The difference also varied by heritage group.</p>
+                <p class="rs-meta">Diabetes Care, 2016 · Cross-sectional · United States · Population: Hispanic or Latina · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5317242" target="_blank" rel="noopener">Read the source</a></p>
+            </article>
+            <article class="dyk-card rs-item" data-marker="HbA1c">
+                <div class="rs-tags"><span class="rs-tag marker">HbA1c</span><span class="rs-tag">Reference interval</span><span class="rs-tag gray">Older and awaiting confirmation</span></div>
+                <h3>HbA1c: average of 5.36% in White adults without diabetes, the comparison group (US)</h3>
+                <p>In the same US study, 2,242 White adults without diabetes from a national health survey were the comparison group. Their average HbA1c (average blood sugar over about 3 months) was 5.36%, slightly lower than in Hispanic and Latino groups with the same blood sugar.</p>
+                <p class="rs-meta">Diabetes Care, 2016 · Cross-sectional · United States · Population: White or European · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5317242" target="_blank" rel="noopener">Read the source</a></p>
+            </article>
+            <article class="dyk-card rs-item" data-marker="HbA1c">
+                <div class="rs-tags"><span class="rs-tag marker">HbA1c</span><span class="rs-tag">Reference interval</span><span class="rs-tag gray">Older and awaiting confirmation</span></div>
+                <h3>HbA1c: higher in Black adults than White adults at the same blood sugar (2012 review)</h3>
+                <p>This 2012 review brings together several large US studies. They show Black adults tend to have higher HbA1c (average blood sugar over about 3 months) than White adults with the same blood sugar. Among people with prediabetes, it was 6.2% in Black participants vs 5.8% in White participants. National survey data showed a gap of 0.21% to 0.47%, growing larger as blood sugar rose.</p>
+                <p class="rs-meta">The Journal of Clinical Endocrinology &amp; Metabolism, 2012 · Other · United States · Population: Black or African ancestry · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3319188" target="_blank" rel="noopener">Read the source</a></p>
+            </article>
+            <article class="dyk-card rs-item" data-marker="HbA1c">
+                <div class="rs-tags"><span class="rs-tag marker">HbA1c</span><span class="rs-tag">Reference interval</span><span class="rs-tag gray">Older and awaiting confirmation</span></div>
+                <h3>HbA1c: 5.9% in Hispanic adults with prediabetes, vs 5.8% in White adults (2012 review)</h3>
+                <p>In a large US diabetes prevention study summarized by this 2012 review, Hispanic participants with prediabetes (blood sugar higher than normal but below diabetes) had an HbA1c (average blood sugar over about 3 months) of 5.9% at the same blood sugar level. That is slightly above White participants at 5.8%.</p>
+                <p class="rs-meta">The Journal of Clinical Endocrinology &amp; Metabolism, 2012 · Other · United States · Population: Hispanic or Latina · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3319188" target="_blank" rel="noopener">Read the source</a></p>
+            </article>
+            <article class="dyk-card rs-item" data-marker="HbA1c">
+                <div class="rs-tags"><span class="rs-tag marker">HbA1c</span><span class="rs-tag">Reference interval</span><span class="rs-tag gray">Older and awaiting confirmation</span></div>
+                <h3>HbA1c: 6.1% in American Indian adults with prediabetes, vs 5.8% in White adults (2012 review)</h3>
+                <p>In a large US diabetes prevention study summarized by this 2012 review, American Indian participants with prediabetes (blood sugar higher than normal but below diabetes) had an HbA1c (average blood sugar over about 3 months) of 6.1% at the same blood sugar level. That was the second highest of the five groups. The review describes a consistent pattern of higher HbA1c in non-White groups.</p>
+                <p class="rs-meta">The Journal of Clinical Endocrinology &amp; Metabolism, 2012 · Other · United States · Population: Indigenous · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3319188" target="_blank" rel="noopener">Read the source</a></p>
+            </article>
+            <article class="dyk-card rs-item" data-marker="HbA1c">
+                <div class="rs-tags"><span class="rs-tag marker">HbA1c</span><span class="rs-tag">Reference interval</span><span class="rs-tag gray">Older and awaiting confirmation</span></div>
+                <h3>HbA1c: 6.0% in Asian adults with prediabetes, vs 5.8% in White adults (2012 review)</h3>
+                <p>This 2012 review summarizes a large US diabetes prevention study. Among people with prediabetes (blood sugar higher than normal but below diabetes), Asian participants had an HbA1c (average blood sugar over about 3 months) of 6.0% at the same blood sugar level, compared with 5.8% in White participants. Another trial it cites found about 0.33% higher HbA1c in Asian participants.</p>
+                <p class="rs-meta">The Journal of Clinical Endocrinology &amp; Metabolism, 2012 · Other · United States · Population: Not reported · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3319188" target="_blank" rel="noopener">Read the source</a></p>
+            </article>
+            <article class="dyk-card rs-item" data-marker="HbA1c">
+                <div class="rs-tags"><span class="rs-tag marker">HbA1c</span><span class="rs-tag">Reference interval</span><span class="rs-tag gray">Older and awaiting confirmation</span></div>
+                <h3>HbA1c: 5.8% in White adults with prediabetes, the comparison group (2012 review)</h3>
+                <p>In a large US diabetes prevention study summarized by this 2012 review, White participants with prediabetes (blood sugar higher than normal but below diabetes) had the lowest HbA1c (average blood sugar over about 3 months) of the five groups: 5.8% at the same blood sugar level. The review uses this as the comparison point for the other groups.</p>
+                <p class="rs-meta">The Journal of Clinical Endocrinology &amp; Metabolism, 2012 · Other · United States · Population: White or European · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3319188" target="_blank" rel="noopener">Read the source</a></p>
+            </article>
+            <article class="dyk-card rs-item" data-marker="hsCRP">
+                <div class="rs-tags"><span class="rs-tag marker">hsCRP</span><span class="rs-tag">Outcome-based</span><span class="rs-tag mint">Linked to health outcomes</span></div>
+                <h3>hsCRP: 1, 2, and 3 mg/L cut-offs predict heart events and death (448,653 UK adults)</h3>
+                <p>This study followed 448,653 UK adults with no known heart disease (55% women). Higher hsCRP (a blood marker of inflammation) was linked to more heart attacks and strokes, more heart disease deaths, and more deaths overall. Compared with under 1 mg/L, levels above 3 mg/L carried 34% more major heart events and 61% more heart disease deaths. The authors say 1, 2, and 3 mg/L are useful cut-offs.</p>
+                <p class="rs-meta">European Heart Journal, 2025 · Cohort study · United Kingdom · Population: All or mixed · <a href="https://www.zhh.ch/sites/default/files/zhh/2026/files/CRP_GenerlaPopulation_ehaf937.pdf" target="_blank" rel="noopener">Read the source</a></p>
+            </article>
+            <article class="dyk-card rs-item" data-marker="Vitamin D">
+                <div class="rs-tags"><span class="rs-tag marker">Vitamin D</span><span class="rs-tag">Reference interval</span><span class="rs-tag gray">Older and awaiting confirmation</span></div>
+                <h3>Vitamin D: same PTH response in South Asian and White adults (UK)</h3>
+                <p>This study compared 772 UK patients (about 70% women) who had their vitamin D tested. South Asian patients had much lower vitamin D than White patients (22.2 vs 48.5 nmol/L). But PTH (parathyroid hormone, a blood marker that rises when vitamin D is too low) responded to vitamin D the same way in both groups. The authors conclude separate ranges by ethnicity are not needed.</p>
+                <p class="rs-meta">Hormone and Metabolic Research, 2021 · Cross-sectional · United Kingdom · Population: South Asian, White or European · <a href="https://wlv.openrepository.com/server/api/core/bitstreams/e1d83cee-2ba3-40fb-aed7-9495b76442f3/content" target="_blank" rel="noopener">Read the source</a></p>
+            </article>
+            <article class="dyk-card rs-item" data-marker="Vitamin D">
+                <div class="rs-tags"><span class="rs-tag marker">Vitamin D</span><span class="rs-tag">Outcome-based</span><span class="rs-tag mint">Linked to health outcomes</span><span class="rs-tag mint">Results for women</span><span class="rs-tag gray">Older and awaiting confirmation</span></div>
+                <h3>Vitamin D: 20 ng/mL or higher linked to about half the risk of fractures in midlife women (SWAN)</h3>
+                <p>This US study followed 1,756 women in midlife, through menopause, for about 9.5 years. Women with vitamin D of 20 ng/mL or higher had about half the risk of fractures not caused by an injury, compared with women below 20 ng/mL. Vitamin D was not linked to injury-related fractures or changes in bone density.</p>
+                <p class="rs-meta">The Journal of Clinical Endocrinology &amp; Metabolism, 2015 · Cohort study · United States · Population: All or mixed · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4422899" target="_blank" rel="noopener">Read the source</a></p>
+            </article>
+            <article class="dyk-card rs-item" data-marker="Vitamin D">
+                <div class="rs-tags"><span class="rs-tag marker">Vitamin D</span><span class="rs-tag">Gray zone</span><span class="rs-tag mint">Results for women</span><span class="rs-tag gray">Older and awaiting confirmation</span></div>
+                <h3>Vitamin D: PTH starts rising below 37 nmol/L in Black women (US, 2010)</h3>
+                <p>This US study of 235 healthy Black women looked for the vitamin D level where PTH (parathyroid hormone, a blood marker that rises when vitamin D is too low) starts to go up. That point was 37 nmol/L (about 15 ng/mL), much lower than the 59 nmol/L found in White women in the same study. The authors suggest the vitamin D level people need may differ by race.</p>
+                <p class="rs-meta">The Journal of Clinical Endocrinology &amp; Metabolism, 2010 · Cross-sectional · United States · Population: Black or African ancestry · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2968726" target="_blank" rel="noopener">Read the source</a></p>
+            </article>
+            <article class="dyk-card rs-item" data-marker="Vitamin D">
+                <div class="rs-tags"><span class="rs-tag marker">Vitamin D</span><span class="rs-tag">Gray zone</span><span class="rs-tag mint">Results for women</span><span class="rs-tag gray">Older and awaiting confirmation</span></div>
+                <h3>Vitamin D: PTH starts rising below 59 nmol/L in White women (US, 2010)</h3>
+                <p>Among 268 healthy White women in the same US study, PTH (parathyroid hormone, a blood marker that rises when vitamin D is too low) started rising when vitamin D fell below 59 nmol/L (about 24 ng/mL). That is clearly higher than the 37 nmol/L point in Black women.</p>
+                <p class="rs-meta">The Journal of Clinical Endocrinology &amp; Metabolism, 2010 · Cross-sectional · United States · Population: White or European · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2968726" target="_blank" rel="noopener">Read the source</a></p>
+            </article>
+        </div>
+    </section>
+
+    <script>
+        {
+            const btns = document.querySelectorAll('.rs-filters button');
+            const items = document.querySelectorAll('.rs-item');
+            btns.forEach(b => b.addEventListener('click', () => {
+                btns.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+                const f = b.dataset.filter;
+                items.forEach(it => { it.hidden = !(f === 'all' || it.dataset.marker === f); });
+            }));
+        }
+    </script>
+
+    <!-- DISCLAIMER -->
+    <div class="disclaimer">
+        <p>OptimizeHer is an educational tool designed to provide general health information. It is not intended to be a substitute for professional medical advice, diagnosis, or treatment, and using it does not create a doctor-patient relationship. Always consult a qualified healthcare provider with questions about your health. Do not disregard professional medical advice or delay seeking it based on information from this app or website. If you think you may be having a medical emergency, call 911 or your local emergency number immediately.</p>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="logo"
+            style="display:flex;align-items:center;font-family:'Fraunces',serif;font-size:1.1rem;font-weight:400;letter-spacing:-0.03em;line-height:1;">
+            <span style="position:relative;display:inline-block;line-height:1;">
+                <span class="lg-o" style="display:block;line-height:1;color:#28C490;">O</span>
+                <svg style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;"
+                    viewBox="0 0 60 70" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="15" y1="50%" x2="47" y2="50%" stroke="#4DD9A0" stroke-width="4" stroke-linecap="round" />
+                    <circle cx="34" cy="50%" r="6" fill="#28C490" />
+                </svg>
+            </span>
+            <span class="lg-m" style="color:#28C490;">ptimize</span><span class="lg-h" style="color:#7C6FD4;">Her</span>
+        </div>
+        <div class="footer-right">
+            <p class="footer-note">Built by a woman who has been told her labs were normal.</p>
+            <p>© 2026 OptimizeHer LLC · All rights reserved</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), i * 80);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        reveals.forEach(el => observer.observe(el));
+
+
+    </script>
+
+</body>
+
+</html>
