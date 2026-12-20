@@ -13,7 +13,10 @@
         a { color: #1A1A1A; }
         header { border-bottom: 1.5px solid #1A1A1A; }
         .bar { max-width: 960px; margin: 0 auto; padding: 1.1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
-        .logo { font-family: 'Fraunces', serif; font-size: 1.35rem; text-decoration: none; letter-spacing: -0.02em; }
+        .logo { display: flex; align-items: center; font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 400; line-height: 1; text-decoration: none; letter-spacing: -0.03em; }
+        .logo .lo { position: relative; display: inline-block; line-height: 1; }
+        .logo .lo .m { display: block; }
+        .logo .lo svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
         .logo .m { color: #28C490; } .logo .h { color: #7C6FD4; }
         .bar nav { display: flex; gap: 1.5rem; font-size: 0.95rem; }
         .bar nav a { text-decoration: none; padding: 0.3rem 0; }
@@ -72,7 +75,7 @@
 <body class="soft">
     <header>
         <div class="bar">
-            <a class="logo" href="index.html"><span class="m">Optimize</span><span class="h">Her</span></a>
+            <a class="logo" href="index.html" aria-label="OptimizeHer home"><span class="lo"><span class="m">O</span><svg viewBox="0 0 60 70" preserveAspectRatio="none" fill="none" aria-hidden="true"><line x1="15" y1="50%" x2="47" y2="50%" stroke="#4DD9A0" stroke-width="4" stroke-linecap="round" /><circle cx="34" cy="50%" r="6" fill="#28C490" /></svg></span><span class="m">ptimize</span><span class="h">Her</span></a>
             <nav aria-label="Main"><a href="index.html">Home</a><a href="research.html" aria-current="page">Research</a><a href="standards.html">Our Standards</a><a href="faq.html">FAQ</a></nav>
         </div>
     </header>
