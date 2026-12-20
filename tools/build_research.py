@@ -51,7 +51,7 @@ def main():
 
         <div class="panel">
             <div class="panel-intro">
-                <p class="lead">What our monthly research has found so far, following <a href="standards.html">our standards</a>.</p>
+                <p class="lead">What Our Monthly Research Has Found So Far, Following <a href="standards.html">Our Standards</a>:</p>
                 <p class="small">Not yet medically reviewed · Not medical advice · {len(rows)} findings · Updated {esc(data["updated"])}</p>
             </div>
             <div class="scroll">
