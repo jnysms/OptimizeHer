@@ -1480,6 +1480,53 @@
             .quote-inner { padding: 3rem 1.5rem; border-radius: 1.5rem; }
         }
 
+
+        /* ── QUOTE v4: dark amethyst card (matches contact box) ── */
+        .quote-inner {
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(160deg, #241D36 0%, #15121C 60%, #10231E 100%) padding-box,
+                var(--holo) border-box;
+            border: 1.5px solid transparent;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            box-shadow: 0 30px 60px -24px rgba(110, 82, 181, 0.55), 0 12px 30px -12px rgba(40, 160, 130, 0.3);
+        }
+
+        .quote-inner::before,
+        .quote-inner::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .quote-inner::before {
+            width: 520px; height: 520px; top: -55%; right: -15%;
+            background: radial-gradient(circle, rgba(165, 124, 235, 0.38) 0%, transparent 62%);
+        }
+
+        .quote-inner::after {
+            width: 440px; height: 440px; bottom: -50%; left: -10%;
+            background: radial-gradient(circle, rgba(127, 227, 191, 0.24) 0%, transparent 62%);
+        }
+
+        .quote-inner > * { position: relative; z-index: 1; }
+
+        .quote-inner blockquote {
+            color: #FAFAF7;
+            text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+        }
+
+        .quote-inner blockquote strong {
+            color: #D3BDF5;
+            -webkit-text-fill-color: #D3BDF5;
+            filter: drop-shadow(0 0 14px rgba(165, 124, 235, 0.45));
+        }
+
+        .quote-source, .quote-source a { color: rgba(250, 250, 247, 0.7) !important; }
+
     </style>
 </head>
 
