@@ -37,6 +37,17 @@ CSS = """
         td .s { color: #3D3D3D; margin: 0.6rem 0 0.4rem; }
         details summary { cursor: pointer; font-weight: 500; }
         details p { max-width: 60ch; }
+        @media (max-width: 640px) {
+            table { min-width: 0; }
+            thead { display: none; }
+            table, tbody, tr, td { display: block; width: 100%; }
+            tr { display: grid; grid-template-columns: auto 1fr auto; column-gap: .75rem; align-items: center; padding: .9rem 0; border-bottom: 1px solid rgba(124,111,212,.18); }
+            td { border: 0; padding: 0; }
+            td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; margin-top: .55rem; }
+            td:nth-child(3) { justify-self: end; color: #6B6B6B; font-size: .85rem; }
+            td:nth-child(4) { grid-row: 1; grid-column: 3; }
+            td:nth-child(3) { grid-row: 1; grid-column: 2; }
+        }
         footer { border-top: 1px solid #DADADA; }
         footer .bar { font-size: 0.85rem; color: #6B6B6B; }
         footer p { margin: 0; max-width: none; }
