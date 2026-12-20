@@ -19,7 +19,6 @@ The findings are public on the website's [Research page](https://optimizeher.app
 ## Website pages
 
 - `index.html`: home page
-- `about.html`: about OptimizeHer and its founder
 - `research.html`: public research log, rebuilt monthly from the research database
 - `standards.html`: research standards
 - `faq.html`: frequently asked questions
