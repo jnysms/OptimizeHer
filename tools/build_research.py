@@ -9,7 +9,7 @@ import sys
 from collections import Counter
 
 sys.path.insert(0, os.path.dirname(__file__))
-from plain_shell import page
+from plain_shell import page, SOFT_CSS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MARKER_ORDER = ["TSH", "Ferritin", "Vitamin B12", "HDL", "LDL", "Triglycerides",
@@ -37,7 +37,7 @@ def main():
         if r["age"] != "Recent (5 years or less)":
             notes.append(r["age"])
         return f'''                    <tr>
-                        <td>{esc(r["marker"])}</td>
+                        <td><span class="mk">{esc(r["marker"])}</span></td>
                         <td><details><summary>{esc(r["finding"])}</summary><p class="s">{esc(r["summary"])}</p><p class="small">Population: {esc(", ".join(r["pop"]))} · {esc(" · ".join(notes))}</p></details></td>
                         <td>{esc(r["date"][:4])}</td>
                         <td><a href="{esc(r["link"])}" target="_blank" rel="noopener">Source</a></td>
@@ -46,12 +46,13 @@ def main():
 
     ordered = sorted(rows, key=lambda r: (markers.index(r["marker"]), -int(r["date"][:4])))
 
-    body = f'''        <h1>Research Log</h1>
+    body = f'''        <span class="pill">Research in progress</span>
+        <h1>Research Log, <em>open to everyone.</em></h1>
         <p class="lead">What our monthly research has found so far, following <a href="standards.html">our standards</a>.</p>
         <p class="note"><strong>Research in progress, not yet medically reviewed.</strong> Not medical advice.</p>
         <p class="small">{len(rows)} full-text findings · {n_outcome} linked to health outcomes · {n_women} with results for women · Last updated {esc(data["updated"])}</p>
 
-        <div class="scroll">
+        <div class="panel scroll">
             <table>
                 <thead>
                     <tr><th>Marker</th><th>Finding <span class="small">(tap for details)</span></th><th>Year</th><th>Link</th></tr>
@@ -62,7 +63,7 @@ def main():
         </div>
 '''
     open(os.path.join(ROOT, "research.html"), "w", encoding="utf-8").write(
-        page("Research Log | OptimizeHer", "research.html", body))
+        page("Research Log | OptimizeHer", "research.html", body, SOFT_CSS, "soft"))
     print(f"research.html built: {len(rows)} findings, {len(markers)} markers")
 
 

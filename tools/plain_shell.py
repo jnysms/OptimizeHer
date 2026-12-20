@@ -73,3 +73,31 @@ def page(title, current, body, extra_css="", body_class=""):
 {FOOTER}</body>
 </html>
 '''
+
+
+# Soft "FAQ-style" look shared by the secondary pages: pearl background, glass panels, purple section headings.
+SOFT_CSS = """
+    <style>
+        body.soft { background:
+            radial-gradient(ellipse at 85% 5%, #E4D6FB 0%, transparent 50%),
+            radial-gradient(ellipse at 5% 95%, #CDEFE2 0%, transparent 50%),
+            linear-gradient(160deg, #F3EFFC 0%, #F7F5FA 45%, #EAF7F1 100%) fixed; }
+        body.soft header { background: rgba(255,255,255,.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+        body.soft main { max-width: 900px; }
+        body.soft h1 { text-shadow: 0 2px 0 rgba(255,255,255,.95), 0 6px 12px rgba(110,82,181,.14); }
+        body.soft h1 em { color: #3FBF9C; }
+        body.soft h2 { font-size: 1.3rem; margin: 2.25rem 0 0.9rem; color: #553BB0; }
+        body.soft a { color: #553BB0; }
+        .panel { border-radius: 1.25rem; padding: 1.25rem 1.5rem; margin-bottom: 0.9rem;
+            background: linear-gradient(160deg, rgba(255,255,255,.92), rgba(247,244,255,.78)) padding-box,
+                        linear-gradient(150deg, #FFFFFF, rgba(195,181,247,.75), rgba(143,221,196,.75)) border-box;
+            border: 1px solid transparent; box-shadow: inset 0 1px 0 #fff, 0 8px 20px -10px rgba(110,82,181,.28); }
+        .panel p:last-child { margin-bottom: 0; }
+        .pill { display: inline-block; padding: .3rem .85rem; border-radius: 100px; font-size: .78rem; font-weight: 500; letter-spacing: .05em;
+            text-transform: uppercase; color: #4E3AA8; background: #F4F0FF; border: 1px solid rgba(124,111,212,.35); margin-bottom: 1rem; }
+        .mk { display: inline-block; padding: .15rem .6rem; border-radius: 100px; background: #EDE7FB; color: #4E3AA8; font-size: .8rem; font-weight: 500; white-space: nowrap; }
+        body.soft .note { border-left-color: #7C6FD4; }
+        body.soft th { border-bottom-color: #7C6FD4; }
+        body.soft td { border-bottom-color: rgba(124,111,212,.18); }
+    </style>
+"""
