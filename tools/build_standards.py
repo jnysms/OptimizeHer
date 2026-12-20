@@ -5,7 +5,7 @@ from plain_shell import page, SOFT_CSS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-BODY = '''        <h1>Our Standards, <em>for Every Range.</em></h1>
+BODY = '''        <h1>Our Standards</h1>
 
         <h2>What We Hold Ourselves To</h2>
         <div class="panel">
