@@ -38,25 +38,23 @@ def main():
             notes.append(r["age"])
         return f'''                    <tr>
                         <td>{esc(r["marker"])}</td>
-                        <td><span class="t">{esc(r["finding"])}</span><span class="s">{esc(r["summary"])}</span></td>
-                        <td>{esc(", ".join(r["pop"]))}</td>
-                        <td>{"<br>".join(esc(n) for n in notes)}</td>
-                        <td>{esc(r["journal"])}, {esc(r["date"][:4])}<br><a href="{esc(r["link"])}" target="_blank" rel="noopener">Read the source</a></td>
+                        <td><details><summary>{esc(r["finding"])}</summary><p class="s">{esc(r["summary"])}</p><p class="small">Population: {esc(", ".join(r["pop"]))} · {esc(" · ".join(notes))}</p></details></td>
+                        <td>{esc(r["date"][:4])}</td>
+                        <td><a href="{esc(r["link"])}" target="_blank" rel="noopener">Source</a></td>
                     </tr>
 '''
 
     ordered = sorted(rows, key=lambda r: (markers.index(r["marker"]), -int(r["date"][:4])))
 
     body = f'''        <h1>Research Log</h1>
-        <p class="lead">Every month, our research process checks credible international sources for new evidence on lab ranges and logs what it finds here, following <a href="standards.html">our standards</a>. Each finding links to its full-text source.</p>
-        <p class="note"><strong>Research in progress, not yet medically reviewed.</strong> These findings have not yet been reviewed by a medical professional, and they are not medical advice. They are shared so you can see the work behind OptimizeHer as it happens.</p>
+        <p class="lead">What our monthly research has found so far, following <a href="standards.html">our standards</a>.</p>
+        <p class="note"><strong>Research in progress, not yet medically reviewed.</strong> Not medical advice.</p>
         <p class="small">{len(rows)} full-text findings · {n_outcome} linked to health outcomes · {n_women} with results for women · Last updated {esc(data["updated"])}</p>
 
-        <h2>All findings</h2>
         <div class="scroll">
             <table>
                 <thead>
-                    <tr><th>Marker</th><th>Finding</th><th>Population</th><th>Type</th><th>Source</th></tr>
+                    <tr><th>Marker</th><th>Finding <span class="small">(tap for details)</span></th><th>Year</th><th>Link</th></tr>
                 </thead>
                 <tbody>
 {"".join(row(r) for r in ordered)}                </tbody>

@@ -28,11 +28,13 @@
         .small { font-size: 0.85rem; color: #6B6B6B; }
         ol { padding-left: 1.25rem; } li { margin-bottom: 0.5rem; }
         .scroll { overflow-x: auto; margin-top: 1rem; }
-        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 720px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.92rem; min-width: 520px; }
         th, td { text-align: left; vertical-align: top; padding: 0.85rem 0.75rem; border-bottom: 1px solid #DADADA; }
         th { font-weight: 700; border-bottom: 1.5px solid #1A1A1A; white-space: nowrap; }
         td .t { font-weight: 500; display: block; margin-bottom: 0.3rem; }
-        td .s { color: #3D3D3D; }
+        td .s { color: #3D3D3D; margin: 0.6rem 0 0.4rem; }
+        details summary { cursor: pointer; font-weight: 500; }
+        details p { max-width: 60ch; }
         footer { border-top: 1px solid #DADADA; }
         footer .bar { font-size: 0.85rem; color: #6B6B6B; }
         footer p { margin: 0; max-width: none; }
@@ -47,184 +49,159 @@
     </header>
     <main>
         <h1>Research Log</h1>
-        <p class="lead">Every month, our research process checks credible international sources for new evidence on lab ranges and logs what it finds here, following <a href="standards.html">our standards</a>. Each finding links to its full-text source.</p>
-        <p class="note"><strong>Research in progress, not yet medically reviewed.</strong> These findings have not yet been reviewed by a medical professional, and they are not medical advice. They are shared so you can see the work behind OptimizeHer as it happens.</p>
+        <p class="lead">What our monthly research has found so far, following <a href="standards.html">our standards</a>.</p>
+        <p class="note"><strong>Research in progress, not yet medically reviewed.</strong> Not medical advice.</p>
         <p class="small">24 full-text findings · 8 linked to health outcomes · 9 with results for women · Last updated December 2026</p>
 
-        <h2>All findings</h2>
         <div class="scroll">
             <table>
                 <thead>
-                    <tr><th>Marker</th><th>Finding</th><th>Population</th><th>Type</th><th>Source</th></tr>
+                    <tr><th>Marker</th><th>Finding <span class="small">(tap for details)</span></th><th>Year</th><th>Link</th></tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td>TSH</td>
-                        <td><span class="t">TSH: mild thyroid changes and heart risk factors, with results for women (69,006 adults)</span><span class="s">This study pooled data from 69,006 adults (55% women) to compare blood pressure, cholesterol, and inflammation across standard TSH (thyroid-stimulating hormone) categories, with results split by sex and age. In women, a mildly overactive thyroid went with slightly lower blood pressure and LDL, and a more clearly underactive thyroid with slightly higher blood pressure. The authors say these small differences don&#x27;t explain the higher heart risk seen with thyroid problems.</span></td>
-                        <td>All or mixed</td>
-                        <td>Reference interval<br>Results for women</td>
-                        <td>The Journal of Clinical Endocrinology &amp; Metabolism, 2024<br><a href="https://iris.unimore.it/retrieve/d5ee1ca1-3f7f-421c-8b68-b1b1f7a0dc22/dgae860.pdf" target="_blank" rel="noopener">Read the source</a></td>
+                        <td><details><summary>TSH: mild thyroid changes and heart risk factors, with results for women (69,006 adults)</summary><p class="s">This study pooled data from 69,006 adults (55% women) to compare blood pressure, cholesterol, and inflammation across standard TSH (thyroid-stimulating hormone) categories, with results split by sex and age. In women, a mildly overactive thyroid went with slightly lower blood pressure and LDL, and a more clearly underactive thyroid with slightly higher blood pressure. The authors say these small differences don&#x27;t explain the higher heart risk seen with thyroid problems.</p><p class="small">Population: All or mixed · Reference interval · Results for women</p></details></td>
+                        <td>2024</td>
+                        <td><a href="https://iris.unimore.it/retrieve/d5ee1ca1-3f7f-421c-8b68-b1b1f7a0dc22/dgae860.pdf" target="_blank" rel="noopener">Source</a></td>
                     </tr>
                     <tr>
                         <td>TSH</td>
-                        <td><span class="t">TSH: lowest risk of heart disease and death at about 1.9 to 2.9 mIU/L (134,346 adults)</span><span class="s">This meta-analysis (a study that combines results from many studies) pooled data from 134,346 adults (about half women) in 26 long-term studies. Risk of heart disease and death was lowest when TSH (thyroid-stimulating hormone) was about 1.9 to 2.9 mIU/L. People with TSH at the low end of normal had a slightly higher risk of death (about 9% more).</span></td>
-                        <td>All or mixed</td>
-                        <td>Outcome-based<br>Linked to health outcomes</td>
-                        <td>The Lancet Diabetes &amp; Endocrinology, 2023<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10866328/" target="_blank" rel="noopener">Read the source</a></td>
+                        <td><details><summary>TSH: lowest risk of heart disease and death at about 1.9 to 2.9 mIU/L (134,346 adults)</summary><p class="s">This meta-analysis (a study that combines results from many studies) pooled data from 134,346 adults (about half women) in 26 long-term studies. Risk of heart disease and death was lowest when TSH (thyroid-stimulating hormone) was about 1.9 to 2.9 mIU/L. People with TSH at the low end of normal had a slightly higher risk of death (about 9% more).</p><p class="small">Population: All or mixed · Outcome-based · Linked to health outcomes</p></details></td>
+                        <td>2023</td>
+                        <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10866328/" target="_blank" rel="noopener">Source</a></td>
                     </tr>
                     <tr>
                         <td>Ferritin</td>
-                        <td><span class="t">Ferritin: iron runs short at about 22 to 25 µg/L in women, above the WHO cut-off of 15 (CDC)</span><span class="s">CDC researchers studied 4,639 healthy women who were not pregnant. They looked for the ferritin (the body&#x27;s stored iron) level where the body starts running short of iron for making red blood cells. That point was about 22.5 to 24.8 µg/L, well above the World Health Organization&#x27;s cut-off of under 15 µg/L. The authors conclude the WHO cut-off catches iron deficiency at a later, more severe stage.</span></td>
-                        <td>All or mixed</td>
-                        <td>Gray zone<br>Results for women</td>
-                        <td>The Journal of Nutrition, 2023<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10472073" target="_blank" rel="noopener">Read the source</a></td>
+                        <td><details><summary>Ferritin: iron runs short at about 22 to 25 µg/L in women, above the WHO cut-off of 15 (CDC)</summary><p class="s">CDC researchers studied 4,639 healthy women who were not pregnant. They looked for the ferritin (the body&#x27;s stored iron) level where the body starts running short of iron for making red blood cells. That point was about 22.5 to 24.8 µg/L, well above the World Health Organization&#x27;s cut-off of under 15 µg/L. The authors conclude the WHO cut-off catches iron deficiency at a later, more severe stage.</p><p class="small">Population: All or mixed · Gray zone · Results for women</p></details></td>
+                        <td>2023</td>
+                        <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10472073" target="_blank" rel="noopener">Source</a></td>
                     </tr>
                     <tr>
                         <td>Vitamin B12</td>
-                        <td><span class="t">Vitamin B12: UK guideline names 180 to 350 ng/L as a &quot;possible deficiency&quot; zone (NICE)</span><span class="s">The UK&#x27;s national health guideline body (NICE) sorts B12 results for adults into three bands. Under 180 ng/L means deficiency is confirmed, 180 to 350 ng/L means deficiency is possible but not certain, and above 350 ng/L means deficiency is unlikely. For people with symptoms in the middle zone, it suggests a follow-up test (MMA, methylmalonic acid). It also notes the birth control pill can lower B12 test results without a true deficiency.</span></td>
-                        <td>All or mixed</td>
-                        <td>Gray zone</td>
-                        <td>National Institute for Health and Care Excellence (NICE), 2024<br><a href="https://www.nice.org.uk/guidance/NG239/chapter/Recommendations" target="_blank" rel="noopener">Read the source</a></td>
+                        <td><details><summary>Vitamin B12: UK guideline names 180 to 350 ng/L as a &quot;possible deficiency&quot; zone (NICE)</summary><p class="s">The UK&#x27;s national health guideline body (NICE) sorts B12 results for adults into three bands. Under 180 ng/L means deficiency is confirmed, 180 to 350 ng/L means deficiency is possible but not certain, and above 350 ng/L means deficiency is unlikely. For people with symptoms in the middle zone, it suggests a follow-up test (MMA, methylmalonic acid). It also notes the birth control pill can lower B12 test results without a true deficiency.</p><p class="small">Population: All or mixed · Gray zone</p></details></td>
+                        <td>2024</td>
+                        <td><a href="https://www.nice.org.uk/guidance/NG239/chapter/Recommendations" target="_blank" rel="noopener">Source</a></td>
                     </tr>
                     <tr>
                         <td>HDL</td>
-                        <td><span class="t">HDL: in women, levels under 50 mg/dL linked to higher risk of death (Korea)</span><span class="s">This study followed 114,595 Korean adults without diabetes (about two-thirds women) and used separate HDL (&quot;good&quot; cholesterol) cut-offs for women and men. In women, HDL under 50 mg/dL was linked to about 1.3 times the risk of death. Risk in women went down as HDL rose to about 64.7 mg/dL, then stayed about the same. Very high HDL raised risk only in men.</span></td>
-                        <td>East Asian</td>
-                        <td>Outcome-based<br>Linked to health outcomes<br>Results for women</td>
-                        <td>Frontiers in Medicine, 2025<br><a href="https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2025.1534524/pdf" target="_blank" rel="noopener">Read the source</a></td>
+                        <td><details><summary>HDL: in women, levels under 50 mg/dL linked to higher risk of death (Korea)</summary><p class="s">This study followed 114,595 Korean adults without diabetes (about two-thirds women) and used separate HDL (&quot;good&quot; cholesterol) cut-offs for women and men. In women, HDL under 50 mg/dL was linked to about 1.3 times the risk of death. Risk in women went down as HDL rose to about 64.7 mg/dL, then stayed about the same. Very high HDL raised risk only in men.</p><p class="small">Population: East Asian · Outcome-based · Linked to health outcomes · Results for women</p></details></td>
+                        <td>2025</td>
+                        <td><a href="https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2025.1534524/pdf" target="_blank" rel="noopener">Source</a></td>
                     </tr>
                     <tr>
                         <td>HDL</td>
-                        <td><span class="t">HDL: very high levels (over 80 mg/dL) linked to higher risk of death in older men, not women</span><span class="s">Two large studies of healthy older adults (18,668 in Australia and the US, and 62,849 in the UK; just over half women) looked at HDL (&quot;good&quot; cholesterol) by sex. In men, HDL above 80 mg/dL was linked to a higher risk of death (about 1.4 to 1.6 times). No such link was found in women overall.</span></td>
-                        <td>White or European</td>
-                        <td>Outcome-based<br>Linked to health outcomes<br>Results for women</td>
-                        <td>GeroScience, 2023<br><a href="https://link.springer.com/article/10.1007/s11357-023-00904-4" target="_blank" rel="noopener">Read the source</a></td>
+                        <td><details><summary>HDL: very high levels (over 80 mg/dL) linked to higher risk of death in older men, not women</summary><p class="s">Two large studies of healthy older adults (18,668 in Australia and the US, and 62,849 in the UK; just over half women) looked at HDL (&quot;good&quot; cholesterol) by sex. In men, HDL above 80 mg/dL was linked to a higher risk of death (about 1.4 to 1.6 times). No such link was found in women overall.</p><p class="small">Population: White or European · Outcome-based · Linked to health outcomes · Results for women</p></details></td>
+                        <td>2023</td>
+                        <td><a href="https://link.springer.com/article/10.1007/s11357-023-00904-4" target="_blank" rel="noopener">Source</a></td>
                     </tr>
                     <tr>
                         <td>Triglycerides</td>
-                        <td><span class="t">Triglycerides: in women after a heart attack, 2.2 mmol/L or higher linked to about 3.9 times the risk of death (China)</span><span class="s">This study looked back at 850 heart attack patients in China (412 women) over about 2.6 years. In women, triglycerides of 2.2 mmol/L (about 195 mg/dL) or higher at hospital admission were linked to about 3.9 times the risk of death, plus more heart failure and heart events. In men, the link was weaker and mostly not statistically meaningful.</span></td>
-                        <td>East Asian</td>
-                        <td>Outcome-based<br>Linked to health outcomes<br>Results for women</td>
-                        <td>Frontiers in Nutrition, 2025<br><a href="https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2025.1695088/full" target="_blank" rel="noopener">Read the source</a></td>
+                        <td><details><summary>Triglycerides: in women after a heart attack, 2.2 mmol/L or higher linked to about 3.9 times the risk of death (China)</summary><p class="s">This study looked back at 850 heart attack patients in China (412 women) over about 2.6 years. In women, triglycerides of 2.2 mmol/L (about 195 mg/dL) or higher at hospital admission were linked to about 3.9 times the risk of death, plus more heart failure and heart events. In men, the link was weaker and mostly not statistically meaningful.</p><p class="small">Population: East Asian · Outcome-based · Linked to health outcomes · Results for women</p></details></td>
+                        <td>2025</td>
+                        <td><a href="https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2025.1695088/full" target="_blank" rel="noopener">Source</a></td>
                     </tr>
                     <tr>
                         <td>Triglycerides</td>
-                        <td><span class="t">Triglycerides: heart risk starts rising at 89 mg/dL, below the standard 150 cut-off (Italy)</span><span class="s">This study followed 14,189 Italian adults (7,912 women) for about 11 years. The triglyceride level that best predicted heart attacks, strokes, and heart disease deaths was 89 mg/dL. Risk went up with triglycerides even well below the standard 150 mg/dL cut-off, in both women and men.</span></td>
-                        <td>White or European</td>
-                        <td>Outcome-based<br>Linked to health outcomes</td>
-                        <td>Journal of the American Heart Association, 2024<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11056112" target="_blank" rel="noopener">Read the source</a></td>
+                        <td><details><summary>Triglycerides: heart risk starts rising at 89 mg/dL, below the standard 150 cut-off (Italy)</summary><p class="s">This study followed 14,189 Italian adults (7,912 women) for about 11 years. The triglyceride level that best predicted heart attacks, strokes, and heart disease deaths was 89 mg/dL. Risk went up with triglycerides even well below the standard 150 mg/dL cut-off, in both women and men.</p><p class="small">Population: White or European · Outcome-based · Linked to health outcomes</p></details></td>
+                        <td>2024</td>
+                        <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11056112" target="_blank" rel="noopener">Source</a></td>
                     </tr>
                     <tr>
                         <td>Total Cholesterol</td>
-                        <td><span class="t">Total Cholesterol: lowest risk of death at 210 to 249 mg/dL, lower for younger women (12.8 million Koreans)</span><span class="s">This national Korean study followed 12.8 million adults for about 10.5 years. Both very low and very high total cholesterol were linked to a higher risk of death. Risk was lowest at about 210 to 249 mg/dL overall, but lower for younger women: 160 to 199 mg/dL at ages 18 to 34 and 180 to 219 mg/dL at ages 35 to 44.</span></td>
-                        <td>East Asian</td>
-                        <td>Outcome-based<br>Linked to health outcomes<br>Results for women<br>Older and awaiting confirmation</td>
-                        <td>Scientific Reports, 2019<br><a href="https://link.springer.com/10.1038/s41598-018-38461-y" target="_blank" rel="noopener">Read the source</a></td>
+                        <td><details><summary>Total Cholesterol: lowest risk of death at 210 to 249 mg/dL, lower for younger women (12.8 million Koreans)</summary><p class="s">This national Korean study followed 12.8 million adults for about 10.5 years. Both very low and very high total cholesterol were linked to a higher risk of death. Risk was lowest at about 210 to 249 mg/dL overall, but lower for younger women: 160 to 199 mg/dL at ages 18 to 34 and 180 to 219 mg/dL at ages 35 to 44.</p><p class="small">Population: East Asian · Outcome-based · Linked to health outcomes · Results for women · Older and awaiting confirmation</p></details></td>
+                        <td>2019</td>
+                        <td><a href="https://link.springer.com/10.1038/s41598-018-38461-y" target="_blank" rel="noopener">Source</a></td>
                     </tr>
                     <tr>
                         <td>Fasting Glucose</td>
-                        <td><span class="t">Fasting Glucose: 2026 US diabetes and prediabetes cut-offs (ADA)</span><span class="s">The American Diabetes Association&#x27;s 2026 guideline keeps the standard fasting blood sugar cut-offs: 100 to 125 mg/dL for prediabetes and 126 mg/dL or higher for diabetes. Fasting means nothing to eat or drink except water for at least 8 hours. A diagnosis usually needs two abnormal results.</span></td>
-                        <td>All or mixed</td>
-                        <td>Guideline threshold</td>
-                        <td>Diabetes Care (American Diabetes Association), 2025<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183" target="_blank" rel="noopener">Read the source</a></td>
+                        <td><details><summary>Fasting Glucose: 2026 US diabetes and prediabetes cut-offs (ADA)</summary><p class="s">The American Diabetes Association&#x27;s 2026 guideline keeps the standard fasting blood sugar cut-offs: 100 to 125 mg/dL for prediabetes and 126 mg/dL or higher for diabetes. Fasting means nothing to eat or drink except water for at least 8 hours. A diagnosis usually needs two abnormal results.</p><p class="small">Population: All or mixed · Guideline threshold</p></details></td>
+                        <td>2025</td>
+                        <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183" target="_blank" rel="noopener">Source</a></td>
                     </tr>
                     <tr>
                         <td>HbA1c</td>
-                        <td><span class="t">HbA1c: 2026 US diabetes and prediabetes cut-offs, one range for everyone (ADA)</span><span class="s">The American Diabetes Association&#x27;s 2026 guideline uses one set of HbA1c (average blood sugar over about 3 months) cut-offs for all adults: 5.7 to 6.4% for prediabetes and 6.5% or higher for diabetes. It says blood sugar tests should be used instead of HbA1c during pregnancy and with anemia, some blood disorders, or the G6PD gene variant.</span></td>
-                        <td>All or mixed</td>
-                        <td>Guideline threshold</td>
-                        <td>Diabetes Care (American Diabetes Association), 2025<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183" target="_blank" rel="noopener">Read the source</a></td>
+                        <td><details><summary>HbA1c: 2026 US diabetes and prediabetes cut-offs, one range for everyone (ADA)</summary><p class="s">The American Diabetes Association&#x27;s 2026 guideline uses one set of HbA1c (average blood sugar over about 3 months) cut-offs for all adults: 5.7 to 6.4% for prediabetes and 6.5% or higher for diabetes. It says blood sugar tests should be used instead of HbA1c during pregnancy and with anemia, some blood disorders, or the G6PD gene variant.</p><p class="small">Population: All or mixed · Guideline threshold</p></details></td>
+                        <td>2025</td>
+                        <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183" target="_blank" rel="noopener">Source</a></td>
                     </tr>
                     <tr>
                         <td>HbA1c</td>
-                        <td><span class="t">HbA1c: about 0.3% higher in people of Black ancestry, plus a gene variant that lowers it (ADA 2026)</span><span class="s">The American Diabetes Association&#x27;s 2026 guideline notes that HbA1c (average blood sugar over about 3 months) runs about 0.3% higher in people of Black ancestry than in White or Hispanic people. It also notes a common gene variant (G6PD) that lowers HbA1c by about 0.7% in women who carry two copies. The guideline does not set separate cut-offs.</span></td>
-                        <td>Black or African ancestry</td>
-                        <td>Guideline threshold</td>
-                        <td>Diabetes Care (American Diabetes Association), 2025<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183" target="_blank" rel="noopener">Read the source</a></td>
+                        <td><details><summary>HbA1c: about 0.3% higher in people of Black ancestry, plus a gene variant that lowers it (ADA 2026)</summary><p class="s">The American Diabetes Association&#x27;s 2026 guideline notes that HbA1c (average blood sugar over about 3 months) runs about 0.3% higher in people of Black ancestry than in White or Hispanic people. It also notes a common gene variant (G6PD) that lowers HbA1c by about 0.7% in women who carry two copies. The guideline does not set separate cut-offs.</p><p class="small">Population: Black or African ancestry · Guideline threshold</p></details></td>
+                        <td>2025</td>
+                        <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183" target="_blank" rel="noopener">Source</a></td>
                     </tr>
                     <tr>
                         <td>HbA1c</td>
-                        <td><span class="t">HbA1c: slightly higher in Hispanic and Latina adults without diabetes than in White adults (US)</span><span class="s">This US study compared 13,083 Hispanic and Latino adults without diabetes with 2,242 White adults from a national health survey. At the same blood sugar level, HbA1c (average blood sugar over about 3 months) was slightly higher in Hispanic and Latino groups: averages were 5.42% in Cuban and 5.43% in South American adults. The difference also varied by heritage group.</span></td>
-                        <td>Hispanic or Latina</td>
-                        <td>Reference interval<br>Older and awaiting confirmation</td>
-                        <td>Diabetes Care, 2016<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5317242" target="_blank" rel="noopener">Read the source</a></td>
+                        <td><details><summary>HbA1c: slightly higher in Hispanic and Latina adults without diabetes than in White adults (US)</summary><p class="s">This US study compared 13,083 Hispanic and Latino adults without diabetes with 2,242 White adults from a national health survey. At the same blood sugar level, HbA1c (average blood sugar over about 3 months) was slightly higher in Hispanic and Latino groups: averages were 5.42% in Cuban and 5.43% in South American adults. The difference also varied by heritage group.</p><p class="small">Population: Hispanic or Latina · Reference interval · Older and awaiting confirmation</p></details></td>
+                        <td>2016</td>
+                        <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5317242" target="_blank" rel="noopener">Source</a></td>
                     </tr>
                     <tr>
                         <td>HbA1c</td>
-                        <td><span class="t">HbA1c: average of 5.36% in White adults without diabetes, the comparison group (US)</span><span class="s">In the same US study, 2,242 White adults without diabetes from a national health survey were the comparison group. Their average HbA1c (average blood sugar over about 3 months) was 5.36%, slightly lower than in Hispanic and Latino groups with the same blood sugar.</span></td>
-                        <td>White or European</td>
-                        <td>Reference interval<br>Older and awaiting confirmation</td>
-                        <td>Diabetes Care, 2016<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5317242" target="_blank" rel="noopener">Read the source</a></td>
+                        <td><details><summary>HbA1c: average of 5.36% in White adults without diabetes, the comparison group (US)</summary><p class="s">In the same US study, 2,242 White adults without diabetes from a national health survey were the comparison group. Their average HbA1c (average blood sugar over about 3 months) was 5.36%, slightly lower than in Hispanic and Latino groups with the same blood sugar.</p><p class="small">Population: White or European · Reference interval · Older and awaiting confirmation</p></details></td>
+                        <td>2016</td>
+                        <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5317242" target="_blank" rel="noopener">Source</a></td>
                     </tr>
                     <tr>
                         <td>HbA1c</td>
-                        <td><span class="t">HbA1c: higher in Black adults than White adults at the same blood sugar (2012 review)</span><span class="s">This 2012 review brings together several large US studies. They show Black adults tend to have higher HbA1c (average blood sugar over about 3 months) than White adults with the same blood sugar. Among people with prediabetes, it was 6.2% in Black participants vs 5.8% in White participants. National survey data showed a gap of 0.21% to 0.47%, growing larger as blood sugar rose.</span></td>
-                        <td>Black or African ancestry</td>
-                        <td>Reference interval<br>Older and awaiting confirmation</td>
-                        <td>The Journal of Clinical Endocrinology &amp; Metabolism, 2012<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3319188" target="_blank" rel="noopener">Read the source</a></td>
+                        <td><details><summary>HbA1c: higher in Black adults than White adults at the same blood sugar (2012 review)</summary><p class="s">This 2012 review brings together several large US studies. They show Black adults tend to have higher HbA1c (average blood sugar over about 3 months) than White adults with the same blood sugar. Among people with prediabetes, it was 6.2% in Black participants vs 5.8% in White participants. National survey data showed a gap of 0.21% to 0.47%, growing larger as blood sugar rose.</p><p class="small">Population: Black or African ancestry · Reference interval · Older and awaiting confirmation</p></details></td>
+                        <td>2012</td>
+                        <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3319188" target="_blank" rel="noopener">Source</a></td>
                     </tr>
                     <tr>
                         <td>HbA1c</td>
-                        <td><span class="t">HbA1c: 5.9% in Hispanic adults with prediabetes, vs 5.8% in White adults (2012 review)</span><span class="s">In a large US diabetes prevention study summarized by this 2012 review, Hispanic participants with prediabetes (blood sugar higher than normal but below diabetes) had an HbA1c (average blood sugar over about 3 months) of 5.9% at the same blood sugar level. That is slightly above White participants at 5.8%.</span></td>
-                        <td>Hispanic or Latina</td>
-                        <td>Reference interval<br>Older and awaiting confirmation</td>
-                        <td>The Journal of Clinical Endocrinology &amp; Metabolism, 2012<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3319188" target="_blank" rel="noopener">Read the source</a></td>
+                        <td><details><summary>HbA1c: 5.9% in Hispanic adults with prediabetes, vs 5.8% in White adults (2012 review)</summary><p class="s">In a large US diabetes prevention study summarized by this 2012 review, Hispanic participants with prediabetes (blood sugar higher than normal but below diabetes) had an HbA1c (average blood sugar over about 3 months) of 5.9% at the same blood sugar level. That is slightly above White participants at 5.8%.</p><p class="small">Population: Hispanic or Latina · Reference interval · Older and awaiting confirmation</p></details></td>
+                        <td>2012</td>
+                        <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3319188" target="_blank" rel="noopener">Source</a></td>
                     </tr>
                     <tr>
                         <td>HbA1c</td>
-                        <td><span class="t">HbA1c: 6.1% in American Indian adults with prediabetes, vs 5.8% in White adults (2012 review)</span><span class="s">In a large US diabetes prevention study summarized by this 2012 review, American Indian participants with prediabetes (blood sugar higher than normal but below diabetes) had an HbA1c (average blood sugar over about 3 months) of 6.1% at the same blood sugar level. That was the second highest of the five groups. The review describes a consistent pattern of higher HbA1c in non-White groups.</span></td>
-                        <td>Indigenous</td>
-                        <td>Reference interval<br>Older and awaiting confirmation</td>
-                        <td>The Journal of Clinical Endocrinology &amp; Metabolism, 2012<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3319188" target="_blank" rel="noopener">Read the source</a></td>
+                        <td><details><summary>HbA1c: 6.1% in American Indian adults with prediabetes, vs 5.8% in White adults (2012 review)</summary><p class="s">In a large US diabetes prevention study summarized by this 2012 review, American Indian participants with prediabetes (blood sugar higher than normal but below diabetes) had an HbA1c (average blood sugar over about 3 months) of 6.1% at the same blood sugar level. That was the second highest of the five groups. The review describes a consistent pattern of higher HbA1c in non-White groups.</p><p class="small">Population: Indigenous · Reference interval · Older and awaiting confirmation</p></details></td>
+                        <td>2012</td>
+                        <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3319188" target="_blank" rel="noopener">Source</a></td>
                     </tr>
                     <tr>
                         <td>HbA1c</td>
-                        <td><span class="t">HbA1c: 6.0% in Asian adults with prediabetes, vs 5.8% in White adults (2012 review)</span><span class="s">This 2012 review summarizes a large US diabetes prevention study. Among people with prediabetes (blood sugar higher than normal but below diabetes), Asian participants had an HbA1c (average blood sugar over about 3 months) of 6.0% at the same blood sugar level, compared with 5.8% in White participants. Another trial it cites found about 0.33% higher HbA1c in Asian participants.</span></td>
-                        <td>Not reported</td>
-                        <td>Reference interval<br>Older and awaiting confirmation</td>
-                        <td>The Journal of Clinical Endocrinology &amp; Metabolism, 2012<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3319188" target="_blank" rel="noopener">Read the source</a></td>
+                        <td><details><summary>HbA1c: 6.0% in Asian adults with prediabetes, vs 5.8% in White adults (2012 review)</summary><p class="s">This 2012 review summarizes a large US diabetes prevention study. Among people with prediabetes (blood sugar higher than normal but below diabetes), Asian participants had an HbA1c (average blood sugar over about 3 months) of 6.0% at the same blood sugar level, compared with 5.8% in White participants. Another trial it cites found about 0.33% higher HbA1c in Asian participants.</p><p class="small">Population: Not reported · Reference interval · Older and awaiting confirmation</p></details></td>
+                        <td>2012</td>
+                        <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3319188" target="_blank" rel="noopener">Source</a></td>
                     </tr>
                     <tr>
                         <td>HbA1c</td>
-                        <td><span class="t">HbA1c: 5.8% in White adults with prediabetes, the comparison group (2012 review)</span><span class="s">In a large US diabetes prevention study summarized by this 2012 review, White participants with prediabetes (blood sugar higher than normal but below diabetes) had the lowest HbA1c (average blood sugar over about 3 months) of the five groups: 5.8% at the same blood sugar level. The review uses this as the comparison point for the other groups.</span></td>
-                        <td>White or European</td>
-                        <td>Reference interval<br>Older and awaiting confirmation</td>
-                        <td>The Journal of Clinical Endocrinology &amp; Metabolism, 2012<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3319188" target="_blank" rel="noopener">Read the source</a></td>
+                        <td><details><summary>HbA1c: 5.8% in White adults with prediabetes, the comparison group (2012 review)</summary><p class="s">In a large US diabetes prevention study summarized by this 2012 review, White participants with prediabetes (blood sugar higher than normal but below diabetes) had the lowest HbA1c (average blood sugar over about 3 months) of the five groups: 5.8% at the same blood sugar level. The review uses this as the comparison point for the other groups.</p><p class="small">Population: White or European · Reference interval · Older and awaiting confirmation</p></details></td>
+                        <td>2012</td>
+                        <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3319188" target="_blank" rel="noopener">Source</a></td>
                     </tr>
                     <tr>
                         <td>hsCRP</td>
-                        <td><span class="t">hsCRP: 1, 2, and 3 mg/L cut-offs predict heart events and death (448,653 UK adults)</span><span class="s">This study followed 448,653 UK adults with no known heart disease (55% women). Higher hsCRP (a blood marker of inflammation) was linked to more heart attacks and strokes, more heart disease deaths, and more deaths overall. Compared with under 1 mg/L, levels above 3 mg/L carried 34% more major heart events and 61% more heart disease deaths. The authors say 1, 2, and 3 mg/L are useful cut-offs.</span></td>
-                        <td>All or mixed</td>
-                        <td>Outcome-based<br>Linked to health outcomes</td>
-                        <td>European Heart Journal, 2025<br><a href="https://www.zhh.ch/sites/default/files/zhh/2026/files/CRP_GenerlaPopulation_ehaf937.pdf" target="_blank" rel="noopener">Read the source</a></td>
+                        <td><details><summary>hsCRP: 1, 2, and 3 mg/L cut-offs predict heart events and death (448,653 UK adults)</summary><p class="s">This study followed 448,653 UK adults with no known heart disease (55% women). Higher hsCRP (a blood marker of inflammation) was linked to more heart attacks and strokes, more heart disease deaths, and more deaths overall. Compared with under 1 mg/L, levels above 3 mg/L carried 34% more major heart events and 61% more heart disease deaths. The authors say 1, 2, and 3 mg/L are useful cut-offs.</p><p class="small">Population: All or mixed · Outcome-based · Linked to health outcomes</p></details></td>
+                        <td>2025</td>
+                        <td><a href="https://www.zhh.ch/sites/default/files/zhh/2026/files/CRP_GenerlaPopulation_ehaf937.pdf" target="_blank" rel="noopener">Source</a></td>
                     </tr>
                     <tr>
                         <td>Vitamin D</td>
-                        <td><span class="t">Vitamin D: same PTH response in South Asian and White adults (UK)</span><span class="s">This study compared 772 UK patients (about 70% women) who had their vitamin D tested. South Asian patients had much lower vitamin D than White patients (22.2 vs 48.5 nmol/L). But PTH (parathyroid hormone, a blood marker that rises when vitamin D is too low) responded to vitamin D the same way in both groups. The authors conclude separate ranges by ethnicity are not needed.</span></td>
-                        <td>South Asian, White or European</td>
-                        <td>Reference interval<br>Older and awaiting confirmation</td>
-                        <td>Hormone and Metabolic Research, 2021<br><a href="https://wlv.openrepository.com/server/api/core/bitstreams/e1d83cee-2ba3-40fb-aed7-9495b76442f3/content" target="_blank" rel="noopener">Read the source</a></td>
+                        <td><details><summary>Vitamin D: same PTH response in South Asian and White adults (UK)</summary><p class="s">This study compared 772 UK patients (about 70% women) who had their vitamin D tested. South Asian patients had much lower vitamin D than White patients (22.2 vs 48.5 nmol/L). But PTH (parathyroid hormone, a blood marker that rises when vitamin D is too low) responded to vitamin D the same way in both groups. The authors conclude separate ranges by ethnicity are not needed.</p><p class="small">Population: South Asian, White or European · Reference interval · Older and awaiting confirmation</p></details></td>
+                        <td>2021</td>
+                        <td><a href="https://wlv.openrepository.com/server/api/core/bitstreams/e1d83cee-2ba3-40fb-aed7-9495b76442f3/content" target="_blank" rel="noopener">Source</a></td>
                     </tr>
                     <tr>
                         <td>Vitamin D</td>
-                        <td><span class="t">Vitamin D: 20 ng/mL or higher linked to about half the risk of fractures in midlife women (SWAN)</span><span class="s">This US study followed 1,756 women in midlife, through menopause, for about 9.5 years. Women with vitamin D of 20 ng/mL or higher had about half the risk of fractures not caused by an injury, compared with women below 20 ng/mL. Vitamin D was not linked to injury-related fractures or changes in bone density.</span></td>
-                        <td>All or mixed</td>
-                        <td>Outcome-based<br>Linked to health outcomes<br>Results for women<br>Older and awaiting confirmation</td>
-                        <td>The Journal of Clinical Endocrinology &amp; Metabolism, 2015<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4422899" target="_blank" rel="noopener">Read the source</a></td>
+                        <td><details><summary>Vitamin D: 20 ng/mL or higher linked to about half the risk of fractures in midlife women (SWAN)</summary><p class="s">This US study followed 1,756 women in midlife, through menopause, for about 9.5 years. Women with vitamin D of 20 ng/mL or higher had about half the risk of fractures not caused by an injury, compared with women below 20 ng/mL. Vitamin D was not linked to injury-related fractures or changes in bone density.</p><p class="small">Population: All or mixed · Outcome-based · Linked to health outcomes · Results for women · Older and awaiting confirmation</p></details></td>
+                        <td>2015</td>
+                        <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4422899" target="_blank" rel="noopener">Source</a></td>
                     </tr>
                     <tr>
                         <td>Vitamin D</td>
-                        <td><span class="t">Vitamin D: PTH starts rising below 37 nmol/L in Black women (US, 2010)</span><span class="s">This US study of 235 healthy Black women looked for the vitamin D level where PTH (parathyroid hormone, a blood marker that rises when vitamin D is too low) starts to go up. That point was 37 nmol/L (about 15 ng/mL), much lower than the 59 nmol/L found in White women in the same study. The authors suggest the vitamin D level people need may differ by race.</span></td>
-                        <td>Black or African ancestry</td>
-                        <td>Gray zone<br>Results for women<br>Older and awaiting confirmation</td>
-                        <td>The Journal of Clinical Endocrinology &amp; Metabolism, 2010<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2968726" target="_blank" rel="noopener">Read the source</a></td>
+                        <td><details><summary>Vitamin D: PTH starts rising below 37 nmol/L in Black women (US, 2010)</summary><p class="s">This US study of 235 healthy Black women looked for the vitamin D level where PTH (parathyroid hormone, a blood marker that rises when vitamin D is too low) starts to go up. That point was 37 nmol/L (about 15 ng/mL), much lower than the 59 nmol/L found in White women in the same study. The authors suggest the vitamin D level people need may differ by race.</p><p class="small">Population: Black or African ancestry · Gray zone · Results for women · Older and awaiting confirmation</p></details></td>
+                        <td>2010</td>
+                        <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2968726" target="_blank" rel="noopener">Source</a></td>
                     </tr>
                     <tr>
                         <td>Vitamin D</td>
-                        <td><span class="t">Vitamin D: PTH starts rising below 59 nmol/L in White women (US, 2010)</span><span class="s">Among 268 healthy White women in the same US study, PTH (parathyroid hormone, a blood marker that rises when vitamin D is too low) started rising when vitamin D fell below 59 nmol/L (about 24 ng/mL). That is clearly higher than the 37 nmol/L point in Black women.</span></td>
-                        <td>White or European</td>
-                        <td>Gray zone<br>Results for women<br>Older and awaiting confirmation</td>
-                        <td>The Journal of Clinical Endocrinology &amp; Metabolism, 2010<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2968726" target="_blank" rel="noopener">Read the source</a></td>
+                        <td><details><summary>Vitamin D: PTH starts rising below 59 nmol/L in White women (US, 2010)</summary><p class="s">Among 268 healthy White women in the same US study, PTH (parathyroid hormone, a blood marker that rises when vitamin D is too low) started rising when vitamin D fell below 59 nmol/L (about 24 ng/mL). That is clearly higher than the 37 nmol/L point in Black women.</p><p class="small">Population: White or European · Gray zone · Results for women · Older and awaiting confirmation</p></details></td>
+                        <td>2010</td>
+                        <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2968726" target="_blank" rel="noopener">Source</a></td>
                     </tr>
                 </tbody>
             </table>

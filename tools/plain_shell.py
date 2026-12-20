@@ -24,11 +24,13 @@ CSS = """
         .small { font-size: 0.85rem; color: #6B6B6B; }
         ol { padding-left: 1.25rem; } li { margin-bottom: 0.5rem; }
         .scroll { overflow-x: auto; margin-top: 1rem; }
-        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 720px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.92rem; min-width: 520px; }
         th, td { text-align: left; vertical-align: top; padding: 0.85rem 0.75rem; border-bottom: 1px solid #DADADA; }
         th { font-weight: 700; border-bottom: 1.5px solid #1A1A1A; white-space: nowrap; }
         td .t { font-weight: 500; display: block; margin-bottom: 0.3rem; }
-        td .s { color: #3D3D3D; }
+        td .s { color: #3D3D3D; margin: 0.6rem 0 0.4rem; }
+        details summary { cursor: pointer; font-weight: 500; }
+        details p { max-width: 60ch; }
         footer { border-top: 1px solid #DADADA; }
         footer .bar { font-size: 0.85rem; color: #6B6B6B; }
         footer p { margin: 0; max-width: none; }
